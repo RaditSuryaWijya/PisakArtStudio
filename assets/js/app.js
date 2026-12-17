@@ -717,17 +717,19 @@ function updatePrintWallFrame() {
   const frameEl = document.getElementById("active-print-frame");
   const ghost12r = document.getElementById("ghost-frame-12r");
   const previewImg = document.getElementById("print-preview-img");
+  const sofaRef = document.querySelector(".sofa-reference");
   if (!frameEl || !sizeObj) return;
 
-  // Skala proporsional: Lebar sofa SVG = 360px mewakili 180 cm (2px per 1 cm)
-  const scalePxPerCm = 2;
+  // Skala proporsional dinamis mengikuti lebar aktual sofa (mewakili 180 cm) di ponsel maupun desktop
+  const sofaWidthPx = sofaRef && sofaRef.clientWidth > 0 ? sofaRef.clientWidth : 320;
+  const scalePxPerCm = Math.max(1.25, Math.min(2, sofaWidthPx / 180));
   const isLandscape = state.printOrientation === "landscape";
   const wCm = isLandscape ? sizeObj.cmHeight : sizeObj.cmWidth;
   const hCm = isLandscape ? sizeObj.cmWidth : sizeObj.cmHeight;
 
-  // Tambah 10px ketebalan profil bingkai kayu luar agar proporsi cetakan kecil (4R) tetap tampak jelas
-  const widthPx = Math.round(wCm * scalePxPerCm + 10);
-  const heightPx = Math.round(hCm * scalePxPerCm + 10);
+  // Tambah 8px ketebalan profil bingkai kayu luar agar proporsi cetakan kecil (4R) tetap tampak jelas
+  const widthPx = Math.round(wCm * scalePxPerCm + 8);
+  const heightPx = Math.round(hCm * scalePxPerCm + 8);
 
   frameEl.style.setProperty("--frame-w", `${widthPx}px`);
   frameEl.style.setProperty("--frame-h", `${heightPx}px`);
@@ -739,8 +741,10 @@ function updatePrintWallFrame() {
   }
 
   if (ghost12r) {
-    ghost12r.style.width = isLandscape ? "90px" : "70px";
-    ghost12r.style.height = isLandscape ? "70px" : "90px";
+    const gW = Math.round((isLandscape ? 40 : 30) * scalePxPerCm + 8);
+    const gH = Math.round((isLandscape ? 30 : 40) * scalePxPerCm + 8);
+    ghost12r.style.width = `${gW}px`;
+    ghost12r.style.height = `${gH}px`;
     ghost12r.style.opacity = sizeObj.id === "12r" ? "0" : "1";
   }
 
@@ -766,6 +770,7 @@ function initPrintControls() {
 
   portraitBtn?.addEventListener("click", () => setOrientation("portrait"));
   landscapeBtn?.addEventListener("click", () => setOrientation("landscape"));
+  window.addEventListener("resize", updatePrintWallFrame, { passive: true });
 
   addNoteBtn?.addEventListener("click", () => {
     const sizeObj = PRINT_SIZES.find((s) => s.id === state.selectedPrintId);
@@ -820,6 +825,24 @@ function renderExtraServicesAndFaq() {
 }
 
 /* ==========================================================================
+   7. SMART MOBILE STICKY BOTTOM BAR
+   ========================================================================== */
+function initMobileBottomBar() {
+  const bar = document.getElementById("mobile-bottom-bar");
+  const bookingSection = document.getElementById("kalkulator-booking");
+  if (!bar || !bookingSection || typeof IntersectionObserver !== "function") return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const isVisible = entries.some((entry) => entry.isIntersecting);
+      bar.classList.toggle("is-hidden", isVisible);
+    },
+    { threshold: 0.15 }
+  );
+  observer.observe(bookingSection);
+}
+
+/* ==========================================================================
    BOOTSTRAPPING
    ========================================================================== */
 document.addEventListener("DOMContentLoaded", () => {
@@ -829,6 +852,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   initMobileMenu();
+  initMobileBottomBar();
   renderPortfolioFilters();
   renderPortfolioGrid();
   initLightboxControls();

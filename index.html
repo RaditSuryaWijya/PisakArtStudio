@@ -2,7 +2,7 @@
 <html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Pisak Art Studio — Studio Foto, Sinematografi &amp; Cetak Visual Taliwang, Sumbawa Barat</title>
   <meta
     name="description"
@@ -12,9 +12,7 @@
   <meta name="robots" content="index, follow" />
 
   <!-- Open Graph / Social Sharing -->
-  <link rel="canonical" href="https://pisak-art-studio.pisakart.workers.dev/" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://pisak-art-studio.pisakart.workers.dev/" />
   <meta property="og:locale" content="id_ID" />
   <meta property="og:site_name" content="Pisak Art Studio" />
   <meta property="og:title" content="Pisak Art Studio — Studio Foto &amp; Produksi Visual Taliwang, Sumbawa Barat" />
@@ -22,7 +20,7 @@
     property="og:description"
     content="Abadikan momen wisuda, keluarga, pernikahan adat Sumbawa, hingga produk bisnis dengan pencahayaan studio terukur dan cetak fine-art."
   />
-  <meta property="og:image" content="https://pisak-art-studio.pisakart.workers.dev/assets/images/hero-studio.jpg" />
+  <meta property="og:image" content="assets/images/hero-studio.jpg" />
 
   <!-- Icons & Manifest -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -46,9 +44,8 @@
     "additionalType": "https://schema.org/PhotographyBusiness",
     "name": "Pisak Art Studio",
     "alternateName": "PISAK art",
-    "url": "https://pisak-art-studio.pisakart.workers.dev/",
     "description": "Studio foto indoor & outdoor, dokumentasi pernikahan, produksi video sinematik, cetak foto bingkai, desain kreatif, dan penyewaan kamera di Taliwang, Kabupaten Sumbawa Barat.",
-    "image": "https://pisak-art-studio.pisakart.workers.dev/assets/images/hero-studio.jpg",
+    "image": "assets/images/hero-studio.jpg",
     "email": "pisak.art19@gmail.com",
     "priceRange": "Rp75.000 - Rp3.200.000",
     "address": {
@@ -137,7 +134,7 @@
       </nav>
 
       <div class="header-actions">
-        <a href="#kalkulator-booking" class="btn btn-primary btn-sm">Reservasi Sesi</a>
+        <a href="#kalkulator-booking" class="btn btn-primary btn-sm header-desktop-cta">Reservasi Sesi</a>
         <button
           type="button"
           class="menu-toggle"
@@ -832,6 +829,22 @@
       </div>
     </div>
   </dialog>
+
+  <!-- Mobile Sticky Bottom Quick Action Bar -->
+  <nav class="mobile-bottom-bar" id="mobile-bottom-bar" aria-label="Aksi cepat pemesanan">
+    <a href="#kalkulator-booking" class="btn btn-primary mobile-bar-primary">
+      Hitung &amp; Booking Sesi
+    </a>
+    <a
+      href="https://wa.link/hofz06"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-outline mobile-bar-wa"
+      aria-label="Chat WhatsApp Pisak Art Studio"
+    >
+      WhatsApp
+    </a>
+  </nav>
 
   <!-- Toast Feedback Banner -->
   <div class="toast" id="studio-toast" role="status" aria-live="polite" hidden></div>
