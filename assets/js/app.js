@@ -9,6 +9,8 @@ import {
   PORTFOLIO_ITEMS,
   STUDIO_BACKDROPS,
   STUDIO_PACKAGES,
+  WEDDING_PACKAGES,
+  WEDDING_EVENTS,
   CALCULATOR_ADDONS,
   PRINT_SIZES,
   STUDIO_SERVICES_EXTRA,
@@ -32,6 +34,7 @@ const state = {
   lightboxIndex: 0,
   activeBackdropId: STUDIO_BACKDROPS[0].id,
   selectedPackageId: "paket-wisuda",
+  selectedWeddingTierId: WEDDING_PACKAGES[0].id,
   personsCount: 2,
   selectedAddons: new Set(),
   selectedPrintId: "16r",
@@ -337,6 +340,8 @@ function renderPackagesGrid() {
   if (!grid) return;
 
   grid.innerHTML = STUDIO_PACKAGES.map((pkg) => {
+    const pricePrefix = pkg.pricePrefix ? `<span class="pkg-unit">${pkg.pricePrefix}</span>` : "";
+    const btnLabel = pkg.isWedding ? "Pilih &amp; Atur Jadwal Wedding" : "Pilih &amp; Sesuaikan Paket";
     return `
       <article class="package-card ${pkg.popular ? "is-popular" : ""}">
         ${pkg.popular && pkg.badge ? `<span class="popular-ribbon">${pkg.badge}</span>` : ""}
@@ -344,6 +349,7 @@ function renderPackagesGrid() {
           <h3 class="pkg-title">${pkg.name}</h3>
           <p class="pkg-sub">${pkg.subtitle}</p>
           <div class="pkg-price-row">
+            ${pricePrefix}
             <span class="pkg-price">${formatRupiah(pkg.price)}</span>
             <span class="pkg-unit">/ ${pkg.unit}</span>
           </div>
@@ -356,7 +362,7 @@ function renderPackagesGrid() {
           class="btn ${pkg.popular ? "btn-primary" : "btn-outline"} btn-block js-select-pkg"
           data-pkg-id="${pkg.id}"
         >
-          Pilih &amp; Sesuaikan Paket
+          ${btnLabel}
         </button>
       </article>
     `;
@@ -365,6 +371,51 @@ function renderPackagesGrid() {
   grid.querySelectorAll(".js-select-pkg").forEach((btn) => {
     btn.addEventListener("click", () => {
       selectPackageInCalculator(btn.dataset.pkgId);
+    });
+  });
+}
+
+function renderWeddingPackagesGrid() {
+  const grid = document.getElementById("wedding-packages-grid");
+  if (!grid) return;
+
+  grid.innerHTML = WEDDING_PACKAGES.map((tier) => {
+    return `
+      <article class="package-card ${tier.popular ? "is-popular" : ""}">
+        ${tier.popular && tier.badge ? `<span class="popular-ribbon">${tier.badge}</span>` : ""}
+        <div>
+          <h4 class="pkg-title">${tier.name}</h4>
+          <p class="pkg-sub">${tier.subtitle}</p>
+          <div class="wedding-event-pills" aria-label="Susunan acara">
+            ${tier.events.map((ev) => `<span class="wedding-event-pill">${ev}</span>`).join("")}
+          </div>
+          <div class="pkg-price-row">
+            <span class="pkg-price">${formatRupiah(tier.price)}</span>
+            <span class="pkg-unit">/ 4 acara</span>
+          </div>
+          <ul class="pkg-list">
+            ${tier.deliverables.map((d) => `<li>${d.trim()}</li>`).join("")}
+          </ul>
+        </div>
+        <button
+          type="button"
+          class="btn ${tier.popular ? "btn-primary" : "btn-outline"} btn-block js-select-wedding-tier"
+          data-tier-id="${tier.id}"
+        >
+          Pilih ${tier.name}
+        </button>
+      </article>
+    `;
+  }).join("");
+
+  grid.querySelectorAll(".js-select-wedding-tier").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.selectedWeddingTierId = btn.dataset.tierId;
+      const tierSelect = document.getElementById("calc-wedding-tier");
+      if (tierSelect) {
+        tierSelect.value = state.selectedWeddingTierId;
+      }
+      selectPackageInCalculator("paket-wedding");
     });
   });
 }
@@ -403,6 +454,7 @@ function selectPackageInCalculator(pkgId, optionalNote = "") {
 
 function initCalculatorForm() {
   const pkgSelect = document.getElementById("calc-package");
+  const weddingTierSelect = document.getElementById("calc-wedding-tier");
   const backdropSelect = document.getElementById("calc-backdrop");
   const addonsContainer = document.getElementById("calc-addons");
   const personsInput = document.getElementById("calc-persons");
@@ -415,8 +467,21 @@ function initCalculatorForm() {
   // Isi dropdown paket
   pkgSelect.innerHTML = STUDIO_PACKAGES.map(
     (pkg) =>
-      `<option value="${pkg.id}" ${pkg.id === state.selectedPackageId ? "selected" : ""}>${pkg.name} — ${formatRupiah(pkg.price)}</option>`
+      `<option value="${pkg.id}" ${pkg.id === state.selectedPackageId ? "selected" : ""}>${pkg.name} — ${pkg.pricePrefix || ""}${formatRupiah(pkg.price)}</option>`
   ).join("");
+
+  // Isi dropdown tingkatan paket wedding
+  if (weddingTierSelect) {
+    weddingTierSelect.innerHTML = WEDDING_PACKAGES.map(
+      (tier) =>
+        `<option value="${tier.id}" ${tier.id === state.selectedWeddingTierId ? "selected" : ""}>${tier.name} — ${formatRupiah(tier.price)}</option>`
+    ).join("");
+
+    weddingTierSelect.addEventListener("change", () => {
+      state.selectedWeddingTierId = weddingTierSelect.value;
+      recalculateSession();
+    });
+  }
 
   // Isi dropdown backdrop
   STUDIO_BACKDROPS.forEach((bd) => {
@@ -496,7 +561,21 @@ function initCalculatorForm() {
 }
 
 function computeCalculation() {
-  const pkg = STUDIO_PACKAGES.find((p) => p.id === state.selectedPackageId) || STUDIO_PACKAGES[1];
+  const basePkg = STUDIO_PACKAGES.find((p) => p.id === state.selectedPackageId) || STUDIO_PACKAGES[1];
+  const isWedding = Boolean(basePkg.isWedding);
+  const weddingTier = isWedding
+    ? WEDDING_PACKAGES.find((w) => w.id === state.selectedWeddingTierId) || WEDDING_PACKAGES[0]
+    : null;
+
+  const pkg = weddingTier
+    ? {
+        ...basePkg,
+        name: `${basePkg.name} (${weddingTier.name})`,
+        price: weddingTier.price,
+        deliverables: weddingTier.deliverables
+      }
+    : basePkg;
+
   const extraPersons = Math.max(0, state.personsCount - pkg.includedPersons);
   const extraPersonCost = extraPersons * pkg.extraPersonFee;
 
@@ -520,6 +599,8 @@ function computeCalculation() {
 
   return {
     pkg,
+    isWedding,
+    weddingTier,
     extraPersons,
     extraPersonCost,
     chosenAddons,
@@ -528,9 +609,21 @@ function computeCalculation() {
   };
 }
 
+function toggleWeddingFields(isWedding) {
+  const tierGroup = document.getElementById("wedding-tier-group");
+  const weddingScheduleGroup = document.getElementById("wedding-schedule-group");
+  const regularScheduleRow = document.getElementById("regular-schedule-row");
+
+  if (tierGroup) tierGroup.hidden = !isWedding;
+  if (weddingScheduleGroup) weddingScheduleGroup.hidden = !isWedding;
+  if (regularScheduleRow) regularScheduleRow.hidden = isWedding;
+}
+
 function recalculateSession() {
-  const { pkg, extraPersons, extraPersonCost, chosenAddons, totalCost, totalMinutes } =
+  const { pkg, isWedding, extraPersons, extraPersonCost, chosenAddons, totalCost, totalMinutes } =
     computeCalculation();
+
+  toggleWeddingFields(isWedding);
 
   const hintEl = document.getElementById("persons-hint");
   if (hintEl) {
@@ -544,11 +637,12 @@ function recalculateSession() {
   }
 
   document.getElementById("sum-pkg-name").textContent = pkg.name;
-  const durationLabel =
-    totalMinutes >= 120
-      ? `~${(totalMinutes / 60).toFixed(totalMinutes % 60 === 0 ? 0 : 1)} jam`
-      : `~${totalMinutes} menit`;
-  document.getElementById("sum-pkg-meta").textContent = `Estimasi durasi ${durationLabel} · ${state.personsCount} orang`;
+  const durationLabel = isWedding
+    ? "4 Rangkaian Acara (Nyorong, Barodak, Akad, Resepsi)"
+    : totalMinutes >= 120
+      ? `Estimasi durasi ~${(totalMinutes / 60).toFixed(totalMinutes % 60 === 0 ? 0 : 1)} jam · ${state.personsCount} orang`
+      : `Estimasi durasi ~${totalMinutes} menit · ${state.personsCount} orang`;
+  document.getElementById("sum-pkg-meta").textContent = durationLabel;
 
   const breakdownItems = [
     `<li><span>Paket dasar (${pkg.name})</span><span>${formatRupiah(pkg.price)}</span></li>`
@@ -575,8 +669,23 @@ function recalculateSession() {
     .join("");
 }
 
+function formatDateTimeWita(rawValue) {
+  if (!rawValue) return "Belum ditentukan";
+  const parsed = new Date(rawValue);
+  if (Number.isNaN(parsed.getTime())) return rawValue;
+  return `${parsed.toLocaleDateString("id-ID", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  })} · ${parsed.toLocaleTimeString("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit"
+  })} WITA`;
+}
+
 function buildReservationBrief() {
-  const { pkg, extraPersons, chosenAddons, totalCost, totalMinutes } = computeCalculation();
+  const { pkg, isWedding, extraPersons, chosenAddons, totalCost, totalMinutes } = computeCalculation();
   const clientName = document.getElementById("calc-name")?.value.trim() || "(Belum diisi)";
   const clientPhone = document.getElementById("calc-phone")?.value.trim();
   const dateVal = document.getElementById("calc-date")?.value || "(Menyesuaikan)";
@@ -589,6 +698,20 @@ function buildReservationBrief() {
       ? chosenAddons.map((a) => a.name).join(", ")
       : "Tidak ada tambahan";
 
+  const scheduleLines = isWedding
+    ? [
+        `• *Jadwal 4 Susunan Acara Wedding:*`,
+        ...WEDDING_EVENTS.map((ev) => {
+          const val = document.getElementById(`wedding-time-${ev.id}`)?.value;
+          return `  - ${ev.label}: ${formatDateTimeWita(val)}`;
+        })
+      ]
+    : [
+        `• *Rencana Tanggal:* ${dateVal}`,
+        `• *Sesi Waktu:* ${slotVal}`,
+        `• *Estimasi Durasi:* ~${totalMinutes} menit`
+      ];
+
   const lines = [
     `Halo Admin *${STUDIO_CONFIG.name}*`,
     `Saya ingin mengecek ketersediaan jadwal & reservasi sesi foto:`,
@@ -596,12 +719,12 @@ function buildReservationBrief() {
     `• *Nama Pemesan:* ${clientName}`,
     clientPhone ? `• *Kontak WA:* ${clientPhone}` : null,
     `• *Paket Pilihan:* ${pkg.name}`,
-    `• *Jumlah Peserta:* ${state.personsCount} orang${extraPersons > 0 ? ` (termasuk +${extraPersons} tambahan)` : ""}`,
-    `• *Konsep Latar:* ${backdropVal}`,
+    isWedding
+      ? null
+      : `• *Jumlah Peserta:* ${state.personsCount} orang${extraPersons > 0 ? ` (termasuk +${extraPersons} tambahan)` : ""}`,
+    isWedding ? null : `• *Konsep Latar:* ${backdropVal}`,
     `• *Tambahan Layanan:* ${addonsText}`,
-    `• *Rencana Tanggal:* ${dateVal}`,
-    `• *Sesi Waktu:* ${slotVal}`,
-    `• *Estimasi Durasi:* ~${totalMinutes} menit`,
+    ...scheduleLines,
     notesVal ? `• *Catatan Khusus:* ${notesVal}` : null,
     `• *Estimasi Biaya Web:* ${formatRupiah(totalCost)}`,
     ``,
@@ -865,6 +988,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderBackdropExplorer();
   initBackdropAction();
   renderPackagesGrid();
+  renderWeddingPackagesGrid();
   initCalculatorForm();
   renderPrintVisualizer();
   initPrintControls();

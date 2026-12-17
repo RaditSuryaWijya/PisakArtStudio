@@ -34,7 +34,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261217-2" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261217-3" />
 
   <!-- Structured Data: PhotographyBusiness / LocalBusiness -->
   <script type="application/ld+json">
@@ -334,6 +334,20 @@
           <!-- Diisi oleh app.js -->
         </div>
 
+        <!-- Wedding Documentary & Cinema Katalog 4 Paket -->
+        <div class="wedding-catalog-block" id="paket-wedding-katalog">
+          <div class="wedding-catalog-head">
+            <span class="eyebrow">KATALOG WEDDING DOCUMENTARY &amp; CINEMA</span>
+            <h3 class="wedding-catalog-title">4 Pilihan Paket Liputan <em>Nyorong, Barodak, Akad &amp; Resepsi</em>.</h3>
+            <p class="section-desc">
+              Setiap paket wedding mencakup liputan lengkap 4 susunan acara adat &amp; pernikahan. Pilih paket yang paling sesuai dengan kebutuhan dokumentasi Anda.
+            </p>
+          </div>
+          <div class="wedding-packages-grid" id="wedding-packages-grid">
+            <!-- Diisi oleh app.js -->
+          </div>
+        </div>
+
         <!-- Interactive Session Estimator & WhatsApp Reservation Builder -->
         <div class="calculator-shell" id="kalkulator-booking">
           <div class="calculator-intro">
@@ -352,6 +366,15 @@
                 <select id="calc-package" name="package" class="form-select">
                   <!-- Diisi oleh app.js -->
                 </select>
+              </div>
+
+              <!-- Step 1b: Wedding Tier Selector (Shown when Wedding Documentary & Cinema is selected) -->
+              <div class="form-group wedding-tier-box" id="wedding-tier-group" hidden>
+                <label for="calc-wedding-tier" class="form-label">1b. Pilih Tingkatan Paket Wedding</label>
+                <select id="calc-wedding-tier" name="weddingTier" class="form-select">
+                  <!-- Diisi oleh app.js -->
+                </select>
+                <small class="form-hint">Semua paket wedding sudah mencakup liputan Nyorong, Barodak, Akad &amp; Resepsi.</small>
               </div>
 
               <!-- Step 2: Participants & Backdrop -->
@@ -391,8 +414,8 @@
                 </div>
               </fieldset>
 
-              <!-- Step 4: Date, Slot & Client Contact -->
-              <div class="form-row-2">
+              <!-- Step 4a: Date, Slot & Client Contact (Regular Studio Sessions) -->
+              <div class="form-row-2" id="regular-schedule-row">
                 <div class="form-group">
                   <label for="calc-date" class="form-label">5. Rencana Tanggal Pemotretan</label>
                   <input type="date" id="calc-date" name="date" class="form-input" required />
@@ -407,6 +430,32 @@
                   </select>
                 </div>
               </div>
+
+              <!-- Step 4b: 4 Wedding Event Time Fields (Shown when Wedding Documentary & Cinema is selected) -->
+              <fieldset class="form-fieldset wedding-schedule-box" id="wedding-schedule-group" hidden>
+                <legend class="form-label">5. Jadwal Waktu 4 Susunan Acara Wedding (WITA)</legend>
+                <p class="form-hint wedding-schedule-hint">
+                  Atur tanggal &amp; jam masing-masing rangkaian acara (Nyorong, Barodak, Akad, Resepsi) agar tim kami dapat menyesuaikan jadwal liputan.
+                </p>
+                <div class="form-row-2 wedding-events-grid">
+                  <div class="form-group">
+                    <label for="wedding-time-nyorong" class="form-label">Waktu Acara Nyorong</label>
+                    <input type="datetime-local" id="wedding-time-nyorong" name="weddingTimeNyorong" class="form-input" />
+                  </div>
+                  <div class="form-group">
+                    <label for="wedding-time-barodak" class="form-label">Waktu Acara Barodak</label>
+                    <input type="datetime-local" id="wedding-time-barodak" name="weddingTimeBarodak" class="form-input" />
+                  </div>
+                  <div class="form-group">
+                    <label for="wedding-time-akad" class="form-label">Waktu Acara Akad</label>
+                    <input type="datetime-local" id="wedding-time-akad" name="weddingTimeAkad" class="form-input" />
+                  </div>
+                  <div class="form-group">
+                    <label for="wedding-time-resepsi" class="form-label">Waktu Acara Resepsi</label>
+                    <input type="datetime-local" id="wedding-time-resepsi" name="weddingTimeResepsi" class="form-input" />
+                  </div>
+                </div>
+              </fieldset>
 
               <div class="form-row-2">
                 <div class="form-group">
@@ -830,9 +879,25 @@
     </div>
   </dialog>
 
+  <!-- Mobile Sticky Bottom Quick Action Bar -->
+  <nav class="mobile-bottom-bar" id="mobile-bottom-bar" aria-label="Aksi cepat pemesanan">
+    <a href="#kalkulator-booking" class="btn btn-primary mobile-bar-primary">
+      Hitung &amp; Booking Sesi
+    </a>
+    <a
+      href="https://wa.link/hofz06"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-outline mobile-bar-wa"
+      aria-label="Chat WhatsApp Pisak Art Studio"
+    >
+      WhatsApp
+    </a>
+  </nav>
+
   <!-- Toast Feedback Banner -->
   <div class="toast" id="studio-toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="assets/js/app.js?v=20261217-2"></script>
+  <script type="module" src="assets/js/app.js?v=20261217-3"></script>
 </body>
 </html>

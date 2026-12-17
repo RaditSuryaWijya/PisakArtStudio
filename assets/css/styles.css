@@ -78,6 +78,8 @@ body {
 .backdrop-explorer > *,
 .backdrop-stage-card > *,
 .packages-grid > *,
+.wedding-packages-grid > *,
+.wedding-events-grid > *,
 .calculator-grid > *,
 .form-row-2 > *,
 .print-visualizer-grid > *,
@@ -1121,6 +1123,63 @@ em {
   top: 0;
   color: var(--accent);
   font-weight: 700;
+}
+
+/* Wedding Documentary & Cinema 4-Tier Catalog */
+.wedding-catalog-block {
+  margin-bottom: 2.75rem;
+  padding: 1.25rem;
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.wedding-catalog-head {
+  margin-bottom: 1.35rem;
+  max-width: 68ch;
+}
+
+.wedding-catalog-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 6vw, 2.35rem);
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+}
+
+.wedding-packages-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+}
+
+.wedding-event-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+}
+
+.wedding-event-pill {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background-color: var(--bg-alt);
+  color: var(--ink-secondary);
+  padding: 0.22rem 0.5rem;
+  border-radius: 4px;
+}
+
+.wedding-tier-box,
+.wedding-schedule-box {
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-md);
+  padding: 0.95rem;
+}
+
+.wedding-schedule-hint {
+  margin: 0.35rem 0 0.85rem;
 }
 
 /* Interactive Calculator Shell */
@@ -2187,9 +2246,10 @@ em {
 
   .portfolio-grid,
   .packages-grid,
+  .wedding-packages-grid,
   .form-row-2,
   .workflow-steps {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .size-selector-grid {
@@ -2423,8 +2483,17 @@ em {
 
   .portfolio-grid,
   .packages-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.6rem;
+  }
+
+  .wedding-catalog-block {
+    padding: 2rem;
+  }
+
+  .wedding-packages-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.2rem;
   }
 
   .portfolio-zoom-hint {
