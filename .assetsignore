@@ -1,0 +1,10 @@
+# Exclude documentation and project config from public static assets
+README.md
+.git
+.gitignore
+wrangler.jsonc
+cloudflare.config.ts
+node_modules
+_headers
+_redirects
+.assetsignore

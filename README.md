@@ -1,0 +1,54 @@
+# Pisak Art Studio — Website Statis Studio Foto (Cloudflare Workers Static Assets)
+
+Website resmi **Pisak Art Studio** (Kelurahan Kuang, Kec. Taliwang, Kab. Sumbawa Barat, NTB) yang di-deploy secara *serverless* pada jaringan global **Cloudflare Workers (Static Assets)**.
+
+- **URL Produksi Live:** https://pisak-art-studio.pisakart.workers.dev
+- **Shortlink Aktif (`_redirects`):**
+  - https://pisak-art-studio.pisakart.workers.dev/wa → WhatsApp Booking (`wa.link/hofz06`)
+  - https://pisak-art-studio.pisakart.workers.dev/maps → Titik Google Maps Pisak Art Studio
+  - https://pisak-art-studio.pisakart.workers.dev/ig → Instagram `@pisakart`
+  - https://pisak-art-studio.pisakart.workers.dev/youtube → YouTube `Pisak Art`
+
+## Fitur Khusus Bisnis Studio Foto
+
+1. **Galeri Lookbook Terkurasi & Darkroom EXIF Lightbox**
+   - Filter kategori instan (*Portrait & Wisuda*, *Keluarga & Maternity*, *Wedding & Adat*, *Prewedding Outdoor*, *Produk & Komersial*).
+   - Tampilan penuh (*Lightbox*) yang memuat spesifikasi lensa/EXIF, skema *lighting* studio, jenis *backdrop*, serta tombol **"Booking Konsep Seperti Ini"** yang langsung terhubung ke kalkulator sesi.
+2. **Simulasi Konsep Latar (*Backdrop*) & Harmoni Warna Busana**
+   - Memudahkan klien mengecek karakter *backdrop* studio beserta palet warna baju (*wardrobe swatches*) yang direkomendasikan sebelum datang memotret.
+3. **Katalog Paket Transparan & Kalkulator Estimasi Biaya Sesi**
+   - Menghitung otomatis harga paket dasar, tambahan peserta di luar kuota paket, pilihan *add-on* (cetak 16R/kanvas 20R, video *Reels*, layanan *Express* 24 jam), dan estimasi total durasi sesi.
+   - Menghasilkan format pesan reservasi rapi ke **WhatsApp Resmi (`wa.link/hofz06` / nomor langsung)** maupun **Email (`pisak.art19@gmail.com`)**.
+4. **Visualisasi Skala Ukuran Cetak & Bingkai (`4R` hingga `24R`)**
+   - Perbandingan ukuran sentimeter proporsional (`2px = 1cm`) di atas ilustrasi sofa ruang tamu lebar `180 cm` dengan mode *Portrait* & *Landscape*.
+5. **Ekosistem Layanan Kreatif, FAQ Studio & Peta Lokasi Presisi**
+   - Informasi sewa kamera/multimedia, percetakan kreatif, produksi dokumenter, serta sematan peta Google Maps tepat pada koordinat `-8.7450959, 116.8479508`.
+6. **Shortlink Native Cloudflare Pages (`_redirects`)**
+   - `/wa` atau `/whatsapp` → langsung mengarah ke WhatsApp Pisak Art Studio
+   - `/maps` → langsung membuka titik Google Maps Pisak Art Studio
+   - `/ig` → langsung membuka Instagram `@pisakart`
+   - `/youtube` → langsung membuka kanal YouTube Pisak Art
+
+---
+
+## Cara Mengubah Harga, Nomor WhatsApp, atau Foto Portofolio
+
+Seluruh data bisnis terpusat di satu file yang mudah diedit:
+- **`assets/js/studio-data.js`**
+  - Untuk mengaktifkan pengisian teks pesan otomatis lewat `wa.me`, cukup isi nomor WhatsApp berawalan `62` pada `STUDIO_CONFIG.contact.whatsappPhone` (misal: `"6281234567890"`).
+  - Untuk mengganti foto portofolio, simpan file foto `.jpg`/`.webp` baru di `assets/images/` dan sesuaikan nama filenya di `PORTFOLIO_ITEMS`.
+
+---
+
+## Pembaruan Deployment di Cloudflare Workers
+
+Proyek ini menggunakan **Cloudflare Workers Static Assets** (`pisak-art-studio` pada akun Cloudflare Anda) dengan dukungan penuh untuk `_headers`, `_redirects`, `.assetsignore`, dan `404.html`:
+
+- **Melalui Antigravity + Plugin Cloudflare:** Cukup minta asisten di ruang kerja ini untuk memperbarui konten dan melakukan *re-deploy* ke Worker `pisak-art-studio`.
+- **Melalui GitHub / GitLab (Workers Builds):** Buka *Cloudflare Dashboard* → **Workers & Pages** → pilih Worker **`pisak-art-studio`** → **Settings** → **Build** → hubungkan ke repositori Git Anda (tanpa *build command*, direktori aset `/`) agar setiap perubahan otomatis terpublikasi.
+- **Melalui Cloudflare CLI (`cf` — Node.js 22.18+):**
+  ```powershell
+  npm install --global cf
+  cf auth login
+  cf deploy
+  ```
