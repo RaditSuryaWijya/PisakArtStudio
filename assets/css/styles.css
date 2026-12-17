@@ -57,6 +57,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 72px;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -67,7 +68,31 @@ body {
   font-size: 15.5px;
   line-height: 1.62;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* Prevent CSS Grid & Flex children from ever blowing out mobile viewport width */
+.hero-grid > *,
+.split-header > *,
+.portfolio-grid > *,
+.backdrop-explorer > *,
+.backdrop-stage-card > *,
+.packages-grid > *,
+.calculator-grid > *,
+.form-row-2 > *,
+.print-visualizer-grid > *,
+.print-controls-panel > *,
+.print-price-grid > *,
+.size-selector-grid > *,
+.workflow-steps > *,
+.ecosystem-showcase > *,
+.faq-layout > *,
+.location-card > *,
+.footer-grid > *,
+.lightbox-content > *,
+.summary-sub-actions > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 img {
@@ -162,16 +187,19 @@ em {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  max-width: 100%;
   min-height: 48px;
-  padding: 0.8rem 1.25rem;
+  padding: 0.8rem 1.15rem;
   border-radius: var(--radius-sm);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.3;
   cursor: pointer;
   border: 1px solid transparent;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
   text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .btn:focus-visible {
@@ -1347,9 +1375,10 @@ em {
 
 .summary-total-box {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.5rem 0.75rem;
   padding-block: 0.95rem;
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -1406,17 +1435,19 @@ em {
 
 .print-visualizer-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.65rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
   align-items: center;
+  width: 100%;
 }
 
 .wall-stage {
   background: linear-gradient(180deg, #23201D 0%, #1B1815 100%);
   border: 1px solid var(--border-dark);
   border-radius: var(--radius-lg);
-  padding: 1.15rem 1rem 1rem;
-  min-height: 360px;
+  padding: 1.1rem 0.9rem 1rem;
+  width: 100%;
+  min-height: 350px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1427,11 +1458,13 @@ em {
 
 .wall-ruler-label {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink-on-dark-muted);
   align-self: flex-start;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .wall-art-zone {
@@ -1502,19 +1535,22 @@ em {
 }
 
 .sofa-reference {
-  width: min(100%, 340px);
+  width: 100%;
+  max-width: 340px;
   color: #8A8177;
   text-align: center;
 }
 
 .sofa-svg {
   width: 100%;
+  max-width: 100%;
   height: auto;
+  display: block;
 }
 
 .sofa-scale-line {
   font-family: var(--font-mono);
-  font-size: 0.69rem;
+  font-size: 0.68rem;
   color: var(--ink-on-dark-muted);
   margin-top: 0.15rem;
 }
@@ -1523,12 +1559,15 @@ em {
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
+  width: 100%;
+  min-width: 0;
 }
 
 .size-selector-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.55rem;
+  width: 100%;
 }
 
 .size-btn {
@@ -1563,7 +1602,8 @@ em {
 
 .orientation-toggle {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
   background-color: var(--bg-darkroom-elevated);
   border: 1px solid var(--border-dark);
   border-radius: var(--radius-sm);
@@ -1576,11 +1616,13 @@ em {
   background: transparent;
   color: var(--ink-on-dark-muted);
   min-height: 42px;
-  padding: 0.45rem 0.75rem;
+  padding: 0.45rem 0.5rem;
   border-radius: 4px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 500;
   cursor: pointer;
+  white-space: normal;
+  line-height: 1.25;
 }
 
 .orient-btn.active {
@@ -1592,12 +1634,13 @@ em {
   background-color: var(--bg-darkroom-elevated);
   border: 1px solid var(--border-dark);
   border-radius: var(--radius-md);
-  padding: 1.2rem;
+  padding: 1.15rem;
+  width: 100%;
 }
 
 .print-spec-title {
   font-family: var(--font-display);
-  font-size: 1.6rem;
+  font-size: 1.55rem;
   margin-top: 0.2rem;
 }
 
@@ -1609,8 +1652,8 @@ em {
 
 .print-price-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
   margin-bottom: 1.15rem;
   padding-block: 0.85rem;
   border-block: 1px solid var(--border-dark);
@@ -2155,6 +2198,7 @@ em {
 
   .orientation-toggle {
     display: inline-flex;
+    width: auto;
   }
 }
 

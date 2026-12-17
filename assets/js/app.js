@@ -721,15 +721,21 @@ function updatePrintWallFrame() {
   if (!frameEl || !sizeObj) return;
 
   // Skala proporsional dinamis mengikuti lebar aktual sofa (mewakili 180 cm) di ponsel maupun desktop
-  const sofaWidthPx = sofaRef && sofaRef.clientWidth > 0 ? sofaRef.clientWidth : 320;
-  const scalePxPerCm = Math.max(1.25, Math.min(2, sofaWidthPx / 180));
+  const wallZone = document.querySelector(".wall-art-zone");
+  const sofaWidthPx = sofaRef && sofaRef.clientWidth > 0 ? sofaRef.clientWidth : 280;
+  const maxZoneWidth = wallZone && wallZone.clientWidth > 0 ? wallZone.clientWidth - 20 : sofaWidthPx;
+  const maxZoneHeight = wallZone && wallZone.clientHeight > 0 ? wallZone.clientHeight - 30 : 175;
+  const scalePxPerCm = Math.max(1.1, Math.min(2, sofaWidthPx / 180));
   const isLandscape = state.printOrientation === "landscape";
   const wCm = isLandscape ? sizeObj.cmHeight : sizeObj.cmWidth;
   const hCm = isLandscape ? sizeObj.cmWidth : sizeObj.cmHeight;
 
-  // Tambah 8px ketebalan profil bingkai kayu luar agar proporsi cetakan kecil (4R) tetap tampak jelas
-  const widthPx = Math.round(wCm * scalePxPerCm + 8);
-  const heightPx = Math.round(hCm * scalePxPerCm + 8);
+  // Tambah 8px ketebalan profil bingkai kayu luar & pastikan tidak pernah melebihi area dinding
+  const rawW = Math.round(wCm * scalePxPerCm + 8);
+  const rawH = Math.round(hCm * scalePxPerCm + 8);
+  const fitRatio = Math.min(1, maxZoneWidth / rawW, maxZoneHeight / rawH);
+  const widthPx = Math.round(rawW * fitRatio);
+  const heightPx = Math.round(rawH * fitRatio);
 
   frameEl.style.setProperty("--frame-w", `${widthPx}px`);
   frameEl.style.setProperty("--frame-h", `${heightPx}px`);
