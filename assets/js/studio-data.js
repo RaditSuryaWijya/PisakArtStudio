@@ -84,7 +84,7 @@ export const PORTFOLIO_ITEMS = [
     backdrop: "Deep Olive Charcoal Textured Muslin",
     lighting: "Dual Softbox Sculpted Key + Golden Rim Strobe",
     exif: "50mm · f/2.8 · 1/125s · ISO 100",
-    packageRef: "paket-prewedding",
+    packageRef: "paket-wedding",
     story:
       "Menonjolkan kilau benang emas kain songket dan mahkota adat Nusa Tenggara Barat melalui pencahayaan dramatis yang menjaga detail tekstur busana tetap kaya."
   },
@@ -317,20 +317,23 @@ export const STUDIO_PACKAGES = [
   {
     id: "paket-wedding",
     name: "Wedding Documentary & Cinema",
-    subtitle: "Liputan akad, adat & resepsi pernikahan lengkap foto dan video sinematik",
-    price: 3200000,
-    unit: "full event",
+    subtitle: "Liputan rangkaian pernikahan adat Sumbawa lengkap: Nyorong, Barodak, Akad & Resepsi",
+    price: 1600000,
+    pricePrefix: "Mulai",
+    unit: "4 pilihan paket",
     durationMinutes: 480,
     maxPersons: 20,
     includedPersons: 2,
     extraPersonFee: 0,
+    isWedding: true,
     popular: false,
+    badge: "Katalog Resmi Wedding",
     deliverables: [
-      "1 Fotografer Utama + 1 Videografer Sinematik selama rangkaian acara (hingga 8 jam)",
-      "120+ foto pilihan terkurasi & color-graded + seluruh file dokumentasi acara",
-      "Video highlight wedding sinematik durasi 3–5 menit berlisensi musik hangat",
-      "Album kolase eksklusif / Magazine Photobook + Cetak 16R berbingkai",
-      "Flashdisk eksklusif Pisak Art Studio & backup cloud Google Drive"
+      "Mencakup 4 susunan acara: Nyorong, Barodak, Akad & Resepsi",
+      "Tersedia 4 tingkatan: Paket Foto (File Only), Paket Foto, Paket Silver & Paket Gold",
+      "Foto tak terbatas (sepuasnya) & semua file diedit (mulai Paket Foto Rp 2,2 Jt)",
+      "Gratis Album, Cetakan 4R + 10G & Gratis Undangan Website",
+      "Opsi Video Full dengan Layar (Silver) atau Cinematic Video (Gold) + Flashdisk 16GB"
     ]
   },
   {
@@ -349,6 +352,108 @@ export const STUDIO_PACKAGES = [
       "Styling properti dasar studio, pencahayaan multi-strobe tajam & akurat warna",
       "15–20 foto produk siap pakai untuk katalog Instagram, marketplace & banner cetak",
       "Lisensi penggunaan komersial penuh untuk promosi brand Anda"
+    ]
+  }
+];
+
+export const WEDDING_CEREMONIES = [
+  {
+    id: "nyorong",
+    number: "01",
+    name: "Nyorong",
+    defaultTime: "15:30",
+    hint: "Prosesi hantaran adat keluarga"
+  },
+  {
+    id: "barodak",
+    number: "02",
+    name: "Barodak",
+    defaultTime: "19:30",
+    hint: "Malam barodak / rapancar adat Samawa"
+  },
+  {
+    id: "akad",
+    number: "03",
+    name: "Akad",
+    defaultTime: "08:30",
+    hint: "Prosesi ijab kabul pernikahan"
+  },
+  {
+    id: "resepsi",
+    number: "04",
+    name: "Resepsi",
+    defaultTime: "11:00",
+    hint: "Acara syukuran & resepsi tamu"
+  }
+];
+
+export const WEDDING_TIERS = [
+  {
+    id: "wedding-file-only",
+    name: "Paket Foto (File Only)",
+    tagline: "Dokumentasi foto seluruh rangkaian acara (softcopy file)",
+    eventsLabel: "Nyorong, Barodak, Akad, Resepsi",
+    price: 1600000,
+    featured: false,
+    deliverables: [
+      "Liputan 4 rangkaian acara: Nyorong, Barodak, Akad & Resepsi",
+      "Penyerahan seluruh file foto dokumentasi (File Only)",
+      "Backup file digital resolusi tinggi"
+    ]
+  },
+  {
+    id: "wedding-foto",
+    name: "Paket Foto",
+    tagline: "Paket foto lengkap dengan album, cetakan & undangan website",
+    eventsLabel: "Nyorong, Barodak, Akad, Resepsi",
+    price: 2200000,
+    featured: false,
+    deliverables: [
+      "Liputan Nyorong, Barodak, Akad & Resepsi",
+      "Foto tak terbatas (sepuasnya)",
+      "Gratis album foto",
+      "Gratis cetakan 50 lembar 4R",
+      "Gratis cetak 1 lembar 10G",
+      "Semua file diedit",
+      "Gratis undangan Website"
+    ]
+  },
+  {
+    id: "wedding-silver",
+    name: "Paket Silver",
+    tagline: "Foto dan video full dengan layar",
+    eventsLabel: "Nyorong, Barodak, Akad, Resepsi",
+    price: 4000000,
+    featured: false,
+    badge: "Foto + Video & Layar",
+    deliverables: [
+      "Foto dan video full dengan layar (Nyorong, Barodak, Akad, Resepsi)",
+      "Foto tak terbatas (sepuasnya)",
+      "Gratis album foto",
+      "Gratis cetakan 50 lembar 4R",
+      "Gratis 4 lembar 10G",
+      "Semua file diedit",
+      "Gratis flashdisk 16GB",
+      "Gratis undangan Website"
+    ]
+  },
+  {
+    id: "wedding-gold",
+    name: "Paket Gold",
+    tagline: "Foto dan Cinematic Video eksklusif",
+    eventsLabel: "Nyorong, Barodak, Akad, Resepsi",
+    price: 4500000,
+    featured: true,
+    badge: "Paling Lengkap · Cinematic",
+    deliverables: [
+      "Foto dan Cinematic Video (Nyorong, Barodak, Akad, Resepsi)",
+      "Foto tak terbatas (sepuasnya)",
+      "Gratis album foto",
+      "Gratis cetakan 80 lembar 4R",
+      "Gratis 4 lembar 10G",
+      "Semua file diedit",
+      "Gratis flashdisk 16GB",
+      "Gratis undangan Website"
     ]
   }
 ];

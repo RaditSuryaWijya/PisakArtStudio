@@ -34,7 +34,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261217-2" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261217-3" />
 
   <!-- Structured Data: PhotographyBusiness / LocalBusiness -->
   <script type="application/ld+json">
@@ -334,6 +334,23 @@
           <!-- Diisi oleh app.js -->
         </div>
 
+        <!-- Dedicated Wedding Documentary & Cinema 4-Tier Catalog -->
+        <div class="wedding-catalog-box" id="katalog-wedding">
+          <div class="wedding-catalog-header">
+            <div>
+              <span class="eyebrow">WEDDING DOCUMENTARY &amp; CINEMA · ADAT SAMAWA</span>
+              <h3 class="wedding-catalog-title">Katalog Paket Pernikahan Lengkap (Nyorong · Barodak · Akad · Resepsi)</h3>
+            </div>
+            <p class="wedding-catalog-desc">
+              Pilih paket dokumentasi pernikahan resmi Pisak Art Studio. Seluruh paket mencakup liputan keempat prosesi acara adat hingga resepsi.
+            </p>
+          </div>
+
+          <div class="wedding-tiers-grid" id="wedding-tiers-grid">
+            <!-- Diisi oleh app.js -->
+          </div>
+        </div>
+
         <!-- Interactive Session Estimator & WhatsApp Reservation Builder -->
         <div class="calculator-shell" id="kalkulator-booking">
           <div class="calculator-intro">
@@ -346,18 +363,26 @@
 
           <div class="calculator-grid">
             <form class="calc-form" id="booking-form" novalidate>
-              <!-- Step 1: Select Package -->
+              <!-- Select Main Package -->
               <div class="form-group">
-                <label for="calc-package" class="form-label">1. Pilih Paket Layanan Utama</label>
+                <label for="calc-package" class="form-label">Pilih Layanan Utama</label>
                 <select id="calc-package" name="package" class="form-select">
                   <!-- Diisi oleh app.js -->
                 </select>
               </div>
 
-              <!-- Step 2: Participants & Backdrop -->
-              <div class="form-row-2">
+              <!-- Conditional: Wedding Sub-Package Selector -->
+              <div class="form-group wedding-tier-field" id="wedding-tier-group" hidden>
+                <label for="calc-wedding-tier" class="form-label">Pilih Sub-Paket Wedding Documentary &amp; Cinema</label>
+                <select id="calc-wedding-tier" name="weddingTier" class="form-select">
+                  <!-- Diisi oleh app.js -->
+                </select>
+              </div>
+
+              <!-- Studio-Only Fields: Participants & Backdrop -->
+              <div class="form-row-2" id="studio-only-fields">
                 <div class="form-group">
-                  <label for="calc-persons" class="form-label">2. Jumlah Orang dalam Sesi</label>
+                  <label for="calc-persons" class="form-label">Jumlah Orang dalam Sesi</label>
                   <div class="stepper-control">
                     <button type="button" class="stepper-btn" id="persons-minus" aria-label="Kurangi jumlah orang">−</button>
                     <input
@@ -375,7 +400,7 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="calc-backdrop" class="form-label">3. Pilihan Konsep Latar Utama</label>
+                  <label for="calc-backdrop" class="form-label">Pilihan Konsep Latar Utama</label>
                   <select id="calc-backdrop" name="backdrop" class="form-select">
                     <option value="Konsultasi di Studio">Konsultasi langsung di Studio</option>
                     <!-- Diisi oleh app.js -->
@@ -383,22 +408,33 @@
                 </div>
               </div>
 
-              <!-- Step 3: Studio Add-ons -->
-              <fieldset class="form-fieldset">
-                <legend class="form-label">4. Tambahan Layanan &amp; Cetak Ekstra (Opsional)</legend>
+              <!-- Conditional: Wedding 4-Ceremony Schedule Fields (Nyorong, Barodak, Akad, Resepsi) -->
+              <fieldset class="form-fieldset wedding-schedule-box" id="wedding-schedule-fields" hidden>
+                <legend class="form-label">Jadwal 4 Susunan Acara Wedding (Tanggal &amp; Waktu WITA)</legend>
+                <p class="form-hint wedding-schedule-hint">
+                  Sesuaikan tanggal dan jam untuk setiap rangkaian acara Nyorong, Barodak, Akad, serta Resepsi.
+                </p>
+                <div class="wedding-events-list" id="wedding-events-inputs">
+                  <!-- Diisi oleh app.js -->
+                </div>
+              </fieldset>
+
+              <!-- Studio Add-ons -->
+              <fieldset class="form-fieldset" id="addons-fieldset">
+                <legend class="form-label">Tambahan Layanan &amp; Cetak Ekstra (Opsional)</legend>
                 <div class="addons-list" id="calc-addons">
                   <!-- Diisi oleh app.js -->
                 </div>
               </fieldset>
 
-              <!-- Step 4: Date, Slot & Client Contact -->
-              <div class="form-row-2">
+              <!-- Standard Single-Session Date & Slot (Hidden during Wedding Mode) -->
+              <div class="form-row-2" id="studio-schedule-fields">
                 <div class="form-group">
-                  <label for="calc-date" class="form-label">5. Rencana Tanggal Pemotretan</label>
+                  <label for="calc-date" class="form-label">Rencana Tanggal Pemotretan</label>
                   <input type="date" id="calc-date" name="date" class="form-input" required />
                 </div>
                 <div class="form-group">
-                  <label for="calc-slot" class="form-label">6. Sesi Waktu Pilihan (WITA)</label>
+                  <label for="calc-slot" class="form-label">Sesi Waktu Pilihan (WITA)</label>
                   <select id="calc-slot" name="slot" class="form-select">
                     <option value="Pagi (09.00 – 11.30 WITA)">Pagi (09.00 – 11.30 WITA)</option>
                     <option value="Siang (13.00 – 15.30 WITA)">Siang (13.00 – 15.30 WITA)</option>
@@ -410,18 +446,18 @@
 
               <div class="form-row-2">
                 <div class="form-group">
-                  <label for="calc-name" class="form-label">7. Nama Lengkap Pemesan</label>
+                  <label for="calc-name" class="form-label">Nama Lengkap Pemesan / Mempelai</label>
                   <input
                     type="text"
                     id="calc-name"
                     name="clientName"
-                    placeholder="Contoh: Rizky Pratama"
+                    placeholder="Contoh: Rizky &amp; Aulia"
                     class="form-input"
                     required
                   />
                 </div>
                 <div class="form-group">
-                  <label for="calc-phone" class="form-label">8. Nomor WhatsApp Aktif (Opsional)</label>
+                  <label for="calc-phone" class="form-label">Nomor WhatsApp Aktif (Opsional)</label>
                   <input
                     type="tel"
                     id="calc-phone"
@@ -433,12 +469,12 @@
               </div>
 
               <div class="form-group">
-                <label for="calc-notes" class="form-label">9. Catatan Konsep / Ukuran Cetak Tambahan</label>
+                <label for="calc-notes" class="form-label" id="calc-notes-label">Catatan Konsep / Lokasi Acara</label>
                 <textarea
                   id="calc-notes"
                   name="notes"
                   rows="2"
-                  placeholder="Misal: Foto wisuda bersama orang tua, ingin nuansa hangat klasik..."
+                  placeholder="Misal: Lokasi rumah mempelai di Kel. Kuang Taliwang, atau catatan konsep khusus..."
                   class="form-textarea"
                 ></textarea>
               </div>
@@ -833,6 +869,6 @@
   <!-- Toast Feedback Banner -->
   <div class="toast" id="studio-toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="assets/js/app.js?v=20261217-2"></script>
+  <script type="module" src="assets/js/app.js?v=20261217-3"></script>
 </body>
 </html>

@@ -53,6 +53,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 72px;
@@ -78,6 +82,9 @@ body {
 .backdrop-explorer > *,
 .backdrop-stage-card > *,
 .packages-grid > *,
+.wedding-tiers-grid > *,
+.wedding-events-list > *,
+.wedding-event-inputs > *,
 .calculator-grid > *,
 .form-row-2 > *,
 .print-visualizer-grid > *,
@@ -1121,6 +1128,259 @@ em {
   top: 0;
   color: var(--accent);
   font-weight: 700;
+}
+
+/* Dedicated Wedding Documentary & Cinema 4-Tier Catalog (Mobile-First) */
+.wedding-catalog-box {
+  background-color: var(--bg-darkroom);
+  color: var(--ink-on-dark);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.15rem;
+  margin-bottom: 2.75rem;
+  border: 1px solid var(--border-dark);
+}
+
+.wedding-catalog-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.wedding-catalog-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 5.8vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.14;
+}
+
+.wedding-catalog-desc {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--ink-on-dark-muted);
+}
+
+.wedding-tiers-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+}
+
+.wedding-tier-card {
+  position: relative;
+  background-color: var(--bg-darkroom-elevated);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.wedding-tier-card.is-featured,
+.wedding-tier-card.is-selected {
+  border-color: var(--accent);
+  background-color: #26211D;
+}
+
+.wedding-tier-badge {
+  position: absolute;
+  top: -11px;
+  right: 1rem;
+  background-color: var(--accent);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.wedding-events-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: #F4A586;
+  background-color: rgba(184, 93, 59, 0.16);
+  border: 1px solid rgba(184, 93, 59, 0.32);
+  padding: 0.22rem 0.58rem;
+  border-radius: 4px;
+  margin-bottom: 0.65rem;
+}
+
+.wedding-tier-name {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--ink-on-dark);
+  margin-bottom: 0.2rem;
+}
+
+.wedding-tier-tagline {
+  margin: 0 0 0.85rem;
+  font-size: 0.84rem;
+  color: var(--ink-on-dark-muted);
+}
+
+.wedding-tier-price {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+  padding-bottom: 0.85rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.wedding-tier-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.wedding-tier-list li {
+  position: relative;
+  padding-left: 1.15rem;
+  font-size: 0.84rem;
+  color: var(--ink-on-dark-muted);
+  line-height: 1.44;
+}
+
+.wedding-tier-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #F4A586;
+  font-weight: 700;
+}
+
+.btn-darkroom-outline {
+  background-color: transparent;
+  border-color: rgba(247, 243, 236, 0.28);
+  color: var(--ink-on-dark);
+}
+
+.btn-darkroom-outline:hover {
+  border-color: var(--ink-on-dark);
+  background-color: rgba(247, 243, 236, 0.08);
+}
+
+/* Conditional Wedding 4-Ceremony Schedule Box */
+.wedding-tier-field {
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 0.85rem;
+  border-radius: var(--radius-sm);
+}
+
+.wedding-schedule-box {
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+}
+
+.wedding-schedule-box legend {
+  padding-inline: 0.35rem;
+  color: var(--accent);
+}
+
+.wedding-schedule-hint {
+  margin: 0 0 0.85rem;
+  display: block;
+}
+
+.wedding-events-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.wedding-event-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.wedding-event-card.is-skipped {
+  opacity: 0.58;
+  background-color: var(--bg-alt);
+}
+
+.wedding-event-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.wedding-event-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.wedding-event-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.wedding-event-name {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--ink-primary);
+}
+
+.wedding-event-sub {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.wedding-event-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.wedding-event-toggle input {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+
+.wedding-event-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.55rem;
+}
+
+.wedding-input-col label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 0.25rem;
 }
 
 /* Interactive Calculator Shell */
@@ -2172,6 +2432,11 @@ em {
    ========================================================================== */
 
 @media (min-width: 640px) {
+  .wedding-tiers-grid,
+  .wedding-event-inputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .hero-cta-row,
   .location-cta-group {
     flex-direction: row;
@@ -2275,7 +2540,8 @@ em {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .calculator-shell {
+  .calculator-shell,
+  .wedding-catalog-box {
     padding: 2rem;
   }
 
@@ -2450,8 +2716,20 @@ em {
     flex-direction: column;
   }
 
-  .calculator-shell {
+  .calculator-shell,
+  .wedding-catalog-box {
     padding: 2.5rem;
+  }
+
+  .wedding-catalog-header {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: end;
+    gap: 2rem;
+  }
+
+  .wedding-tiers-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.15rem;
   }
 
   .calculator-grid {
