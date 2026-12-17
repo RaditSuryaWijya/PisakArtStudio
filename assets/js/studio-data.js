@@ -317,21 +317,20 @@ export const STUDIO_PACKAGES = [
   {
     id: "paket-wedding",
     name: "Wedding Documentary & Cinema",
-    subtitle: "Liputan rangkaian Nyorong, Barodak, Akad & Resepsi (4 pilihan paket)",
-    price: 1600000,
-    pricePrefix: "Mulai ",
-    unit: "4 rangkaian acara",
+    subtitle: "Liputan akad, adat & resepsi pernikahan lengkap foto dan video sinematik",
+    price: 3200000,
+    unit: "full event",
     durationMinutes: 480,
     maxPersons: 20,
     includedPersons: 2,
     extraPersonFee: 0,
-    isWedding: true,
     popular: false,
     deliverables: [
-      "Mencakup 4 rangkaian acara: Nyorong, Barodak, Akad & Resepsi",
-      "Tersedia pilihan Paket Foto (File Only), Paket Foto, Paket Silver & Paket Gold",
-      "Opsi liputan foto tak terbatas, video full layar hingga video sinematik",
-      "Bonus album, cetak 4R & 10g, flashdisk 16GB, hingga undangan website (sesuai paket)"
+      "1 Fotografer Utama + 1 Videografer Sinematik selama rangkaian acara (hingga 8 jam)",
+      "120+ foto pilihan terkurasi & color-graded + seluruh file dokumentasi acara",
+      "Video highlight wedding sinematik durasi 3–5 menit berlisensi musik hangat",
+      "Album kolase eksklusif / Magazine Photobook + Cetak 16R berbingkai",
+      "Flashdisk eksklusif Pisak Art Studio & backup cloud Google Drive"
     ]
   },
   {
@@ -352,81 +351,6 @@ export const STUDIO_PACKAGES = [
       "Lisensi penggunaan komersial penuh untuk promosi brand Anda"
     ]
   }
-];
-
-export const WEDDING_PACKAGES = [
-  {
-    id: "wedding-foto-file-only",
-    name: "Paket Foto (File Only)",
-    subtitle: "Liputan dokumentasi foto seluruh rangkaian acara tanpa cetak",
-    price: 1600000,
-    events: ["Nyorong", "Barodak", "Akad", "Resepsi"],
-    popular: false,
-    deliverables: [
-      "Liputan rangkaian Nyorong, Barodak, Akad & Resepsi",
-      "File foto dokumentasi lengkap (File Only) via Google Drive"
-    ]
-  },
-  {
-    id: "wedding-foto",
-    name: "Paket Foto",
-    subtitle: "Foto tak terbatas lengkap dengan album, cetakan & undangan website",
-    price: 2200000,
-    events: ["Nyorong", "Barodak", "Akad", "Resepsi"],
-    popular: false,
-    deliverables: [
-      "Foto tak terbatas (sepuasnya)",
-      "Gratis album foto",
-      "Gratis cetakan 50 lembar 4R",
-      "Gratis cetak 1 lembar 10g",
-      "Semua file diedit",
-      "Gratis undangan Website"
-    ]
-  },
-  {
-    id: "wedding-silver",
-    name: "Paket Silver",
-    subtitle: "Foto dan video full dengan layar untuk seluruh rangkaian acara",
-    price: 4000000,
-    events: ["Nyorong", "Barodak", "Akad", "Resepsi"],
-    popular: false,
-    deliverables: [
-      "Foto dan video full dengan layar",
-      "Foto tak terbatas (sepuasnya)",
-      "Gratis album foto",
-      "Gratis cetakan 50 lembar 4R",
-      "Gratis 4 lembar 10g",
-      "Semua file diedit",
-      "Gratis flashdisk 16GB",
-      "Gratis undangan Website"
-    ]
-  },
-  {
-    id: "wedding-gold",
-    name: "Paket Gold",
-    subtitle: "Foto dan cinematik video dengan bonus cetak 80 lembar 4R",
-    price: 4500000,
-    events: ["Nyorong", "Barodak", "Akad", "Resepsi"],
-    popular: true,
-    badge: "Paket Lengkap",
-    deliverables: [
-      "Foto dan cinematik video",
-      "Foto tak terbatas (sepuasnya)",
-      "Gratis album foto",
-      "Gratis cetakan 80 lembar 4R",
-      "Gratis 4 lembar 10g",
-      "Semua file diedit",
-      "Gratis flashdisk 16GB",
-      "Gratis undangan Website"
-    ]
-  }
-];
-
-export const WEDDING_EVENTS = [
-  { id: "nyorong", label: "Waktu Acara Nyorong" },
-  { id: "barodak", label: "Waktu Acara Barodak" },
-  { id: "akad", label: "Waktu Acara Akad" },
-  { id: "resepsi", label: "Waktu Acara Resepsi" }
 ];
 
 export const CALCULATOR_ADDONS = [
