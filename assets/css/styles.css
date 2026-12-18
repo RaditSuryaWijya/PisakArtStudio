@@ -2690,21 +2690,11 @@ html:has(.lightbox[open]) {
   /* Centered Darkroom Modal on Tablet+ */
   .lightbox {
     width: min(1100px, 94vw);
-    height: fit-content;
-    max-height: 92dvh;
+    height: min(720px, 92dvh);
     margin: auto;
     border: 1px solid var(--border-dark);
     border-radius: var(--radius-lg);
     box-shadow: 0 32px 64px rgba(0, 0, 0, 0.7);
-  }
-
-  .lightbox-inner {
-    height: auto;
-    max-height: 92dvh;
-  }
-
-  .lightbox-content {
-    flex-basis: auto;
   }
 
   .lb-viewer {
@@ -2890,16 +2880,33 @@ html:has(.lightbox[open]) {
 
   .lightbox-content {
     grid-template-columns: 1.35fr 0.65fr;
-    grid-auto-rows: auto;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .lightbox-meta {
+    overflow-y: auto;
+  }
+
+  .lightbox-stage {
+    grid-template-rows: minmax(0, 1fr);
   }
 
   .album-grid {
-    max-height: calc(92dvh - 70px);
+    max-height: 100%;
     grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
   }
 
+  .lb-viewer {
+    min-height: 0;
+    container-type: size;
+  }
+
+  .lb-frame.photo-crop {
+    width: min(100%, 100cqh);
+  }
+
   .lb-frame:not(.photo-crop) img {
-    max-height: max(140px, min(78dvh, calc(92dvh - 100px)));
+    max-height: 100cqh;
   }
 }
 

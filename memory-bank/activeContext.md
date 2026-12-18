@@ -1,8 +1,10 @@
 # Konteks aktif
 
-**19 Desember 2026, Asia/Makassar.** Revisi dasar aplikasi adalah `024ae35`.
+**19 Desember 2026, Asia/Makassar.** Revisi dasar aplikasi adalah `8ee3d62`.
 
 ## Galeri foto
+
+- Modal mempertahankan ukuran saat isi berganti. Batas desktop 1100 x 720 piksel, dibatasi 94vw dan 92dvh. Di bawah 768 piksel modal memenuhi layar.
 
 - Klik kolase langsung membuka modal detail dengan thumbnail tanpa judul di area gambar. Deskripsi, EXIF, dan pemesanan tersedia sejak awal. Memilih thumbnail hanya mengganti isi area gambar. Undangan Digital tetap membuka detail layanan secara langsung.
 - Tersedia enam album dengan satu sumber foto per album. Gunakan `gallery` untuk menambahkan foto studio sesuai [README](../README.md). Potongan sementara dari `detailCrops` otomatis digantikan saat foto lain tersedia.
@@ -18,7 +20,7 @@
 
 Pengguna sebelumnya melaporkan tampilan lama pada [halaman produksi](https://pisak-art-studio.pisakart.workers.dev/). Berkas yang diterima dari lingkungan pengembangan saat itu cocok dengan `13cedd3`. Penyebab pada perangkat pengguna belum terkonfirmasi.
 
-URL CSS, modul utama, dan impor data sekarang memakai `?v=20261219-4` agar browser meminta aset baru setelah publikasi. Masa cache CSS dan JavaScript tetap 86.400 detik. Setelah publikasi, periksa URL aktual, tiga tautan katalog, dropdown tema, harga, dan ringkasan di perangkat pengguna sesuai [panduan teknis](techContext.md).
+URL CSS memakai `?v=20261219-5`, sementara modul utama dan impor data memakai `?v=20261219-4` agar browser meminta aset baru setelah publikasi. Masa cache CSS dan JavaScript tetap 86.400 detik. Setelah publikasi, periksa URL aktual, tiga tautan katalog, dropdown tema, harga, dan ringkasan di perangkat pengguna sesuai [panduan teknis](techContext.md).
 
 ## Pemeriksaan kontak yang tertunda
 

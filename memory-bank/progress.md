@@ -8,7 +8,11 @@
 | `7207644` | Penambahan Undangan Digital beserta filter dan aset WebP. Pembaruan daftar layanan tambahan. |
 | `13cedd3` | Pertukaran warna `--bg-canvas` dan `--bg-alt` serta perubahan konfigurasi nomor WhatsApp. |
 
-## Modal galeri setelah `024ae35`
+## Ukuran modal setelah `8ee3d62`
+
+- Chrome lokal pada lebar 320, 390, 768, 1024, dan 1440 piksel mempertahankan posisi dan ukuran dialog ketika berganti antara thumbnail, foto utuh, detail, dan Undangan Digital.
+
+## Modal galeri pada `8ee3d62`
 
 - Thumbnail tanpa judul, detail, dan tombol pemesanan langsung tersedia dalam satu modal. Tombol Galeri mengembalikan daftar di area gambar.
 - Pengujian Chrome lokal mencakup pemesanan langsung, navigasi foto, pergantian tema, Undangan Digital, dan simulasi album 121 entri.
