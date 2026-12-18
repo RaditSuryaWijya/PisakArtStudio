@@ -136,21 +136,22 @@ function renderPortfolioGrid() {
             type="button"
             class="portfolio-card-btn"
             data-index="${idx}"
-            aria-label="Lihat detail foto ${item.title}"
+            aria-label="Lihat detail karya ${item.title}"
           >
             <div class="portfolio-thumb">
               <img
                 src="${item.image}"
-                alt="${item.title} — ${item.categoryLabel} oleh Pisak Art Studio"
+                alt="${item.title} — ${item.theme ?? item.categoryLabel}"
+                ${item.theme ? 'style="object-fit: contain"' : ""}
                 loading="lazy"
               />
               <span class="portfolio-frame-num">FRAME ${frameNo}</span>
-              <span class="portfolio-zoom-hint">Detail EXIF &amp; Cahaya ↗</span>
+              <span class="portfolio-zoom-hint">${item.theme ? "Lihat Undangan" : "Detail EXIF &amp; Cahaya"} ↗</span>
             </div>
             <div class="portfolio-card-body">
               <span class="portfolio-cat">${item.categoryLabel}</span>
               <h3 class="portfolio-title">${item.title}</h3>
-              <span class="portfolio-exif">${item.exif}</span>
+              <span class="portfolio-exif">${item.theme ?? item.exif}</span>
             </div>
           </button>
         </article>
@@ -182,6 +183,9 @@ function updateLightboxView() {
   document.getElementById("lb-category").textContent = item.categoryLabel;
   document.getElementById("lb-title").textContent = item.title;
   document.getElementById("lb-story").textContent = item.story;
+  document.querySelector(".lb-specs").hidden = !item.exif;
+  if (!item.exif) return;
+
   document.getElementById("lb-exif").textContent = item.exif;
   document.getElementById("lb-lighting").textContent = item.lighting;
   document.getElementById("lb-backdrop").textContent = `${item.backdrop} (${item.location})`;
@@ -245,7 +249,7 @@ function initLightboxControls() {
     const item = state.filteredPortfolio[state.lightboxIndex];
     closeDialog();
     if (item) {
-      selectPackageInCalculator(item.packageRef, `Referensi karya: "${item.title}" (${item.backdrop})`);
+      selectPackageInCalculator(item.packageRef, `Referensi karya: "${item.title}" (${item.theme ?? item.backdrop})`);
     }
   });
 }

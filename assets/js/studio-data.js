@@ -52,7 +52,8 @@ export const PORTFOLIO_CATEGORIES = [
   { id: "keluarga", label: "Keluarga & Maternity" },
   { id: "wedding", label: "Wedding & Adat" },
   { id: "outdoor", label: "Prewedding Outdoor" },
-  { id: "komersial", label: "Produk & Komersial" }
+  { id: "komersial", label: "Produk & Komersial" },
+  { id: "undangan", label: "Undangan Digital" }
 ];
 
 export const PORTFOLIO_ITEMS = [
@@ -151,6 +152,16 @@ export const PORTFOLIO_ITEMS = [
     packageRef: "paket-komersial",
     story:
       "Visual produk berstandar komersial untuk pelaku UMKM, kopi lokal, kuliner, dan brand kreatif di Sumbawa Barat agar tampil meyakinkan di katalog maupun media sosial."
+  },
+  {
+    id: "karya-undangan-01",
+    title: "Undangan Digital",
+    category: "undangan",
+    categoryLabel: "Undangan Pernikahan",
+    image: "assets/images/portfolio-undangan.webp",
+    theme: "Tema Elegan 01",
+    packageRef: "paket-wedding",
+    story: "Contoh undangan pernikahan digital dengan Tema Elegan 01 dari KirimUndangan.net."
   }
 ];
 
@@ -555,13 +566,6 @@ export const PRINT_SIZES = [
 ];
 
 export const STUDIO_SERVICES_EXTRA = [
-  {
-    title: "Sewa Kamera & Peralatan Multimedia",
-    tag: "Gear Rental Taliwang",
-    description:
-      "Menyediakan penyewaan kamera mirrorless, lensa prime/zoom, tripod video, stabilizer gimbal, lighting portable, dan mikrofon wireless untuk kebutuhan liputan sekolah, komunitas, maupun produksi konten di Sumbawa Barat.",
-    highlights: ["Kamera Mirrorless Full-Frame & APS-C", "Lensa Fix Portrait & Wide", "Audio Wireless & Gimbal Stabilizer"]
-  },
   {
     title: "Cetak Foto, Sablon Kreatif & Merchandise",
     tag: "Print & Custom Apparel",
