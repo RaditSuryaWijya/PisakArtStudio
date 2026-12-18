@@ -13,7 +13,7 @@ Website resmi **Pisak Art Studio** (Kelurahan Kuang, Kec. Taliwang, Kab. Sumbawa
 
 1. **Galeri Lookbook Terkurasi & Darkroom EXIF Lightbox**
    - Filter kategori instan (*Portrait & Wisuda*, *Keluarga & Maternity*, *Wedding & Adat*, *Prewedding Outdoor*, *Produk & Komersial*, *Undangan Digital*).
-   - Setiap tema foto memiliki sampul kolase dengan dua bidang di kiri dan satu bidang tinggi di kanan. Pilih kolase lalu pilih thumbnail tanpa judul untuk membuka foto penuh. Tombol Galeri atau Esc mengembalikan pilihan ke thumbnail terakhir.
+   - Setiap tema foto memiliki sampul kolase dengan dua bidang di kiri dan satu bidang tinggi di kanan. Kolase membuka satu modal berisi thumbnail tanpa judul, informasi pemotretan, dan tombol pemesanan. Memilih thumbnail memperbesar foto di area galeri pada modal yang sama. Tombol Galeri atau Esc mengembalikan pilihan ke thumbnail terakhir.
    - Kartu dan detail Undangan Digital membuka [katalog tema undangan](https://kirimundangan.net/katalog/) di tab baru.
    - Tombol pemesanan Undangan Digital memilih paket mandiri Rp130.000 per undangan. Formulir menampilkan tema berdasarkan jenis acara, nama pada undangan, jadwal WITA, tempat, dan catatan.
    - Tampilan penuh (*Lightbox*) yang memuat spesifikasi lensa/EXIF, skema *lighting* studio, jenis *backdrop*, serta tombol **"Booking Konsep Seperti Ini"** yang langsung terhubung ke kalkulator sesi.

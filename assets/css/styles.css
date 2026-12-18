@@ -2329,27 +2329,14 @@ html:has(.lightbox[open]) {
   overflow: hidden;
 }
 
-.lightbox:has(.album-grid:not([hidden])) {
-  width: min(94vw, 1100px, var(--album-width, 1100px));
-  height: fit-content;
-  max-height: 92dvh;
-  border-radius: var(--radius-md);
-  margin: auto;
-}
-
-.lightbox-inner:has(.album-grid:not([hidden])) {
-  height: auto;
-}
-
 .album-grid {
   display: grid;
-  max-height: calc(92dvh - 68px);
-  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  width: 100%;
+  max-height: 45dvh;
+  grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
   gap: 0.55rem;
   padding: 1rem;
   overflow-y: auto;
-  align-content: start;
-  min-height: 0;
 }
 
 .album-thumb {
@@ -2428,11 +2415,18 @@ html:has(.lightbox[open]) {
 }
 
 .lightbox-stage {
-  position: relative;
-  grid-template-columns: minmax(0, 1fr);
-  background-color: #0E0D0C;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  background-color: #0E0D0C;
+}
+
+.lb-viewer {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
+  align-self: stretch;
   padding: 0.85rem;
   min-height: 250px;
 }
@@ -2696,8 +2690,8 @@ html:has(.lightbox[open]) {
   /* Centered Darkroom Modal on Tablet+ */
   .lightbox {
     width: min(1100px, 94vw);
-    height: auto;
-    max-height: 92vh;
+    height: fit-content;
+    max-height: 92dvh;
     margin: auto;
     border: 1px solid var(--border-dark);
     border-radius: var(--radius-lg);
@@ -2705,10 +2699,15 @@ html:has(.lightbox[open]) {
   }
 
   .lightbox-inner {
-    max-height: 92vh;
+    height: auto;
+    max-height: 92dvh;
   }
 
-  .lightbox-stage {
+  .lightbox-content {
+    flex-basis: auto;
+  }
+
+  .lb-viewer {
     min-height: 380px;
   }
 
@@ -2892,6 +2891,11 @@ html:has(.lightbox[open]) {
   .lightbox-content {
     grid-template-columns: 1.35fr 0.65fr;
     grid-auto-rows: auto;
+  }
+
+  .album-grid {
+    max-height: calc(92dvh - 70px);
+    grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
   }
 
   .lb-frame:not(.photo-crop) img {

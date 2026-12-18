@@ -18,6 +18,7 @@
 ## Hubungan yang perlu dijaga
 
 - Setiap `category` karya harus cocok dengan ID kategori. Filter `all` menampilkan semua karya. `packageRef` harus cocok dengan ID paket agar tombol pemesanan berfungsi. Jalur `image` dihitung dari halaman HTML.
+- Satu dialog `#portfolio-lightbox` menampilkan `#lb-detail` selama galeri terbuka. Di dalam `.lightbox-stage`, `#lb-thumbnails` dan `#lb-viewer` tampil bergantian. Panel informasi dan tombol pemesanan tetap berada di samping atau di bawah area gambar.
 - `state.album` menyimpan item dan daftar foto untuk satu tema. `state.photoIndex` menentukan foto aktif. Album asli memakai `image` diikuti `gallery`. Jika belum ada berkas tambahan, `detailCrops` berisi koordinat tengah X dan Y dalam persen dan lebar potongan persegi dalam persen lebar foto. Tombol Foto utuh membuka sumber aslinya.
 - Foto memakai `exif`, `lighting`, `backdrop`, dan `location`. Portofolio undangan memakai `catalogUrl` dan `packageRef` bernilai `paket-undangan`. Tautan katalog hanya muncul pada karya yang memiliki URL tersebut. Ketiadaan `exif` menyembunyikan panel spesifikasi. Uji perpindahan antara dua jenis karya karena dialog dipakai ulang.
 - Untuk `paket-undangan`, kalkulator langsung memakai harga paket. Pilihan peserta, latar, tambahan, jadwal foto, dan catatan sesi tidak masuk ke pesanan undangan. Formulir menyimpan pilihan masing-masing selama halaman terbuka.

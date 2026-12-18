@@ -34,7 +34,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261219-3" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261219-4" />
 
   <!-- Structured Data: PhotographyBusiness / LocalBusiness -->
   <script type="application/ld+json">
@@ -234,7 +234,7 @@
             <h2 class="section-title">Karya yang bernapas dalam <em>detail</em> dan emosi jujur.</h2>
           </div>
           <p class="section-desc">
-            Pilih kolase untuk membuka galeri, lalu pilih foto untuk melihatnya dalam ukuran penuh. Anda juga bisa memesan sesi dengan konsep serupa.
+            Pilih kolase untuk melihat galeri dan detail pemotretan. Pilih salah satu foto kecil untuk memperbesarnya atau langsung pesan sesi dengan konsep serupa.
           </p>
         </div>
 
@@ -871,13 +871,15 @@
         </button>
       </div>
 
-      <div class="album-grid" id="lb-thumbnails" role="group" hidden></div>
-      <div class="lightbox-content" id="lb-detail" hidden>
+      <div class="lightbox-content" id="lb-detail">
         <div class="lightbox-stage">
-          <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Foto sebelumnya">←</button>
-          <div class="lb-frame"><img alt="" id="lb-image" /></div>
-          <button type="button" class="lb-original" id="lb-original" hidden>Foto utuh</button>
-          <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Foto berikutnya">→</button>
+          <div class="album-grid" id="lb-thumbnails" role="group" hidden></div>
+          <div class="lb-viewer" id="lb-viewer" hidden>
+            <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Foto sebelumnya">←</button>
+            <div class="lb-frame"><img alt="" id="lb-image" /></div>
+            <button type="button" class="lb-original" id="lb-original" hidden>Foto utuh</button>
+            <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Foto berikutnya">→</button>
+          </div>
         </div>
 
         <div class="lightbox-meta">
@@ -911,6 +913,6 @@
   <!-- Toast Feedback Banner -->
   <div class="toast" id="studio-toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="assets/js/app.js?v=20261219-3"></script>
+  <script type="module" src="assets/js/app.js?v=20261219-4"></script>
 </body>
 </html>

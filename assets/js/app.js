@@ -179,7 +179,9 @@ function renderPortfolioGrid() {
 function showThumbnails() {
   const { item, photos } = state.album;
   const grid = document.getElementById("lb-thumbnails");
-  document.getElementById("lb-detail").hidden = true;
+  document.getElementById("lb-viewer").hidden = true;
+  document.getElementById("lb-detail").scrollTop = 0;
+  document.querySelector(".lb-specs").hidden = !item.exif;
   document.getElementById("lb-back").hidden = true;
   document.getElementById("lb-counter").textContent = photos.some(photo => photo.crop)
     ? "Foto & detail" : `${photos.length} foto`;
@@ -194,9 +196,8 @@ function showPhoto(index) {
   state.photoIndex = index;
   document.getElementById("lb-thumbnails").hidden = true;
   document.getElementById("lb-back").hidden = Boolean(item.catalogUrl);
-  const detail = document.getElementById("lb-detail");
-  detail.hidden = false;
-  detail.scrollTop = 0;
+  document.getElementById("lb-viewer").hidden = false;
+  document.getElementById("lb-detail").scrollTop = 0;
   document.getElementById("lb-counter").textContent = item.catalogUrl
     ? "Undangan Digital" : `${index + 1} / ${photos.length}`;
   document.getElementById("lb-prev").hidden = photos.length < 2;
@@ -227,7 +228,6 @@ function openLightbox(item) {
   if (item.catalogUrl) {
     showPhoto(0);
   } else {
-    dialog.style.setProperty("--album-width", Math.max(320, 48 + photos.length * 112) + "px");
     grid.innerHTML = photos.map((photo, index) => `
       <button class="album-thumb" type="button" data-photo="${index}"
         aria-label="Buka ${photo.alt || item.title}, ${index + 1} dari ${photos.length}">
