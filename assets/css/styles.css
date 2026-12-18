@@ -5,8 +5,8 @@
 
 :root {
   /* Daylight Archival Surfaces */
-  --bg-canvas: #e9ccb1;
-  --bg-alt: #F2ECE3;
+  --bg-canvas: #F2ECE3;
+  --bg-alt: #e9ccb1;
   --bg-surface: #FFFFFF;
 
   /* Darkroom Contrast Surfaces */

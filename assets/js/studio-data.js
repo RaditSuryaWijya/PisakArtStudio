@@ -35,7 +35,7 @@ export const STUDIO_CONFIG = {
   contact: {
     // Isi whatsappPhone (mis. "6281234567890") jika ingin pesan terisi otomatis lewat wa.me.
     // Jika dikosongkan, sistem otomatis menyalin format reservasi & membuka whatsappShortlink resmi.
-    whatsappPhone: "",
+    whatsappPhone: "+082339078557",
     whatsappShortlink: "https://wa.link/hofz06",
     email: "pisak.art19@gmail.com",
     instagramUrl: "https://www.instagram.com/pisakart/",
