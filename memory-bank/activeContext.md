@@ -1,6 +1,12 @@
 # Konteks aktif
 
-**19 Desember 2026, Asia/Makassar.** Revisi dasar aplikasi adalah `3720bff`.
+**19 Desember 2026, Asia/Makassar.** Revisi dasar aplikasi adalah `f493ef3`.
+
+## Galeri foto
+
+- Alur baru dimulai dari kolase per tema, dilanjutkan dengan thumbnail tanpa judul, kemudian tampilan besar foto terpilih. Undangan Digital tetap membuka detail layanan secara langsung.
+- Tersedia enam album dengan satu sumber foto per album. Gunakan `gallery` untuk menambahkan foto studio sesuai [README](../README.md). Potongan sementara dari `detailCrops` otomatis digantikan saat foto lain tersedia.
+- Pengujian produksi untuk alur ini masih tertunda.
 
 ## Pemesanan undangan digital
 
@@ -12,7 +18,7 @@
 
 Pengguna sebelumnya melaporkan tampilan lama pada [halaman produksi](https://pisak-art-studio.pisakart.workers.dev/). Berkas yang diterima dari lingkungan pengembangan saat itu cocok dengan `13cedd3`. Penyebab pada perangkat pengguna belum terkonfirmasi.
 
-URL CSS, modul utama, dan impor data sekarang memakai `?v=20261219-2` agar browser meminta aset baru setelah publikasi. Masa cache CSS dan JavaScript tetap 86.400 detik. Setelah publikasi, periksa URL aktual, tiga tautan katalog, dropdown tema, harga, dan ringkasan di perangkat pengguna sesuai [panduan teknis](techContext.md).
+URL CSS, modul utama, dan impor data sekarang memakai `?v=20261219-3` agar browser meminta aset baru setelah publikasi. Masa cache CSS dan JavaScript tetap 86.400 detik. Setelah publikasi, periksa URL aktual, tiga tautan katalog, dropdown tema, harga, dan ringkasan di perangkat pengguna sesuai [panduan teknis](techContext.md).
 
 ## Pemeriksaan kontak yang tertunda
 

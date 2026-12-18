@@ -34,7 +34,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261219-2" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261219-3" />
 
   <!-- Structured Data: PhotographyBusiness / LocalBusiness -->
   <script type="application/ld+json">
@@ -234,7 +234,7 @@
             <h2 class="section-title">Karya yang bernapas dalam <em>detail</em> dan emosi jujur.</h2>
           </div>
           <p class="section-desc">
-            Buka foto untuk melihat detail pemotretan dan memesan konsep serupa. Untuk undangan digital, jelajahi katalog, pilih tema, lalu lengkapi detail acara Anda.
+            Pilih kolase untuk membuka galeri, lalu pilih foto untuk melihatnya dalam ukuran penuh. Anda juga bisa memesan sesi dengan konsep serupa.
           </p>
         </div>
 
@@ -856,20 +856,28 @@
   <dialog class="lightbox" id="portfolio-lightbox" aria-label="Detail Karya Portofolio">
     <div class="lightbox-inner">
       <div class="lightbox-topbar">
-        <span class="mono-tag" id="lb-counter">01 / 06</span>
+        <button type="button" class="lightbox-close" id="lb-back" hidden>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z" />
+          </svg>
+          Galeri
+        </button>
+        <span class="mono-tag" id="lb-counter" aria-live="polite"></span>
         <button type="button" class="lightbox-close" id="lb-close" aria-label="Tutup detail karya">
-          <span>Tutup (Esc)</span>
+          <span>Tutup</span>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
         </button>
       </div>
 
-      <div class="lightbox-content">
+      <div class="album-grid" id="lb-thumbnails" role="group" hidden></div>
+      <div class="lightbox-content" id="lb-detail" hidden>
         <div class="lightbox-stage">
-          <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Karya sebelumnya">←</button>
-          <img src="" alt="" id="lb-image" />
-          <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Karya berikutnya">→</button>
+          <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Foto sebelumnya">←</button>
+          <div class="lb-frame"><img alt="" id="lb-image" /></div>
+          <button type="button" class="lb-original" id="lb-original" hidden>Foto utuh</button>
+          <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Foto berikutnya">→</button>
         </div>
 
         <div class="lightbox-meta">
@@ -903,6 +911,6 @@
   <!-- Toast Feedback Banner -->
   <div class="toast" id="studio-toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="assets/js/app.js?v=20261219-2"></script>
+  <script type="module" src="assets/js/app.js?v=20261219-3"></script>
 </body>
 </html>

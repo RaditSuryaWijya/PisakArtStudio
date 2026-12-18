@@ -13,6 +13,7 @@ Website resmi **Pisak Art Studio** (Kelurahan Kuang, Kec. Taliwang, Kab. Sumbawa
 
 1. **Galeri Lookbook Terkurasi & Darkroom EXIF Lightbox**
    - Filter kategori instan (*Portrait & Wisuda*, *Keluarga & Maternity*, *Wedding & Adat*, *Prewedding Outdoor*, *Produk & Komersial*, *Undangan Digital*).
+   - Setiap tema foto memiliki sampul kolase dengan dua bidang di kiri dan satu bidang tinggi di kanan. Pilih kolase lalu pilih thumbnail tanpa judul untuk membuka foto penuh. Tombol Galeri atau Esc mengembalikan pilihan ke thumbnail terakhir.
    - Kartu dan detail Undangan Digital membuka [katalog tema undangan](https://kirimundangan.net/katalog/) di tab baru.
    - Tombol pemesanan Undangan Digital memilih paket mandiri Rp130.000 per undangan. Formulir menampilkan tema berdasarkan jenis acara, nama pada undangan, jadwal WITA, tempat, dan catatan.
    - Tampilan penuh (*Lightbox*) yang memuat spesifikasi lensa/EXIF, skema *lighting* studio, jenis *backdrop*, serta tombol **"Booking Konsep Seperti Ini"** yang langsung terhubung ke kalkulator sesi.
@@ -42,6 +43,22 @@ Seluruh data bisnis terpusat di satu file yang mudah diedit:
   - Untuk mengganti foto portofolio, simpan file foto `.jpg`/`.webp` baru di `assets/images/` dan sesuaikan nama filenya di `PORTFOLIO_ITEMS`.
 
 ---
+
+## Menambahkan foto ke galeri
+
+Setiap entri foto dalam `PORTFOLIO_ITEMS` mewakili satu album. Pertahankan `image` sebagai foto pertama, lalu tambahkan properti `gallery` pada entri tersebut di `assets/js/studio-data.js`. Contoh berikut menggunakan nama berkas ilustratif yang perlu diganti dengan aset studio.
+
+```js
+gallery: [
+  { image: "assets/images/wisuda-02.jpg", thumbnail: "assets/images/wisuda-02-kecil.webp", alt: "Wisudawan bersama orang tua" },
+  { image: "assets/images/wisuda-03.jpg", alt: "Wisudawan memegang ijazah" }
+],
+```
+
+- Foto utama berada di kanan. Dua foto tambahan pertama mengisi kiri atas dan kiri bawah. Foto lain tersedia di dalam galeri.
+- `thumbnail` opsional. Untuk album besar, sediakan versi kecil agar browser dapat menunda pengunduhan foto asli. Teks `alt` membantu pengguna pembaca layar tanpa menambahkan judul yang terlihat.
+- Jika `gallery` kosong, `detailCrops` memberi variasi pratinjau dari foto utama. Ini potongan CSS dari satu sumber. Entri `gallery` yang terisi otomatis menggantikan variasi tersebut.
+- Saat menerbitkan pembaruan, naikkan versi URL modul data di `app.js` dan modul utama di `index.html`.
 
 ## Pembaruan Deployment di Cloudflare Workers
 

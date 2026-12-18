@@ -4,7 +4,7 @@
 
 | Kebutuhan | Alur di situs | Hasil yang diharapkan |
 | --- | --- | --- |
-| Mencari referensi | Buka `#portofolio`, pilih kategori, buka karya, pilih tombol pemesanan konsep | Kalkulator memilih paket terkait dan mencatat referensi karya. |
+| Mencari referensi | Buka `#portofolio`, pilih kolase tema, buka salah satu thumbnail tanpa judul, lalu pilih tombol pemesanan konsep | Kalkulator memilih paket terkait dan mencatat referensi karya. |
 | Memesan undangan digital | Buka detail portofolio atau paket Undangan Digital, pilih tema, lalu isi data acara | Pelanggan memeriksa pesanan Rp130.000 dan menghubungi admin. |
 | Menyiapkan sesi studio | Pilih latar di `#konsep-studio` dan lihat palet busana | Pelanggan dapat membawa referensi latar ke formulir. |
 | Menghitung biaya | Pilih paket di `#paket`, jumlah peserta, dan layanan tambahan | Estimasi rupiah, rincian biaya, dan durasi mengikuti pilihan. |

@@ -80,6 +80,9 @@ export const PORTFOLIO_CATEGORIES = [
   { id: "undangan", label: "Undangan Digital" }
 ];
 
+// Foto utama diikuti foto tambahan dalam gallery (image, thumbnail opsional, alt).
+// Saat belum ada foto tambahan, detailCrops menampilkan detail dari foto utama.
+// Tiap potongan berisi titik tengah x/y (%) dan lebar persegi (% lebar foto).
 export const PORTFOLIO_ITEMS = [
   {
     id: "karya-wisuda-01",
@@ -87,6 +90,7 @@ export const PORTFOLIO_ITEMS = [
     category: "wisuda",
     categoryLabel: "Portrait & Wisuda",
     image: "assets/images/portfolio-wisuda.jpg",
+    detailCrops: [[50, 26, 55], [64, 78, 45], [38, 56, 50]],
     aspect: "portrait",
     featured: true,
     location: "Indoor Studio · Pisak Art Kuang",
@@ -103,6 +107,7 @@ export const PORTFOLIO_ITEMS = [
     category: "wedding",
     categoryLabel: "Wedding & Adat",
     image: "assets/images/portfolio-wedding-adat.jpg",
+    detailCrops: [[35, 29, 37], [64, 24, 38], [56, 63, 48], [33, 70, 44]],
     aspect: "portrait",
     featured: true,
     location: "Indoor Studio · Pisak Art Kuang",
@@ -119,6 +124,7 @@ export const PORTFOLIO_ITEMS = [
     category: "keluarga",
     categoryLabel: "Keluarga & Maternity",
     image: "assets/images/portfolio-family.jpg",
+    detailCrops: [[38, 48, 24], [65, 44, 24], [50, 25, 32], [52, 40, 57]],
     aspect: "landscape",
     featured: true,
     location: "Indoor Studio · Pisak Art Kuang",
@@ -135,6 +141,7 @@ export const PORTFOLIO_ITEMS = [
     category: "outdoor",
     categoryLabel: "Prewedding Outdoor",
     image: "assets/images/portfolio-prewedding-outdoor.jpg",
+    detailCrops: [[52, 30, 27], [47, 69, 30], [23, 63, 34], [83, 38, 33]],
     aspect: "landscape",
     featured: true,
     location: "Perbukitan Pesisir · Kab. Sumbawa Barat",
@@ -151,6 +158,7 @@ export const PORTFOLIO_ITEMS = [
     category: "keluarga",
     categoryLabel: "Keluarga & Maternity",
     image: "assets/images/portfolio-maternity.jpg",
+    detailCrops: [[51, 26, 39], [45, 63, 43], [50, 46, 66]],
     aspect: "portrait",
     featured: false,
     location: "Indoor Studio · Pisak Art Kuang",
@@ -167,6 +175,7 @@ export const PORTFOLIO_ITEMS = [
     category: "komersial",
     categoryLabel: "Produk & Komersial",
     image: "assets/images/portfolio-commercial.jpg",
+    detailCrops: [[67, 39, 55], [32, 87, 32], [35, 34, 49], [65, 68, 52]],
     aspect: "portrait",
     featured: false,
     location: "Tabletop Commercial Set · Pisak Art Kuang",

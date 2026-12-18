@@ -6,7 +6,7 @@
 
 | Area | Sumber data | Kode yang perlu diperiksa |
 | --- | --- | --- |
-| Portofolio | `PORTFOLIO_CATEGORIES`, `PORTFOLIO_ITEMS` | `renderPortfolioFilters`, `renderPortfolioGrid`, `updateLightboxView` |
+| Portofolio | `PORTFOLIO_CATEGORIES`, `PORTFOLIO_ITEMS` | `renderPortfolioFilters`, `renderPortfolioGrid`, `albumPhotos`, `showThumbnails`, `showPhoto` |
 | Undangan digital | `INVITATION_THEMES`, `INVITATION_CATALOG_URL`, `paket-undangan` | `initInvitationForm`, `invitationDetails`, `syncCalculatorModeUI` |
 | Latar dan palet | `STUDIO_BACKDROPS` | `renderBackdropExplorer`, `updateBackdropStage` |
 | Paket dan tambahan | `STUDIO_PACKAGES`, `CALCULATOR_ADDONS` | `selectPackageInCalculator`, `computeCalculation`, `recalculateSession` |
@@ -18,6 +18,7 @@
 ## Hubungan yang perlu dijaga
 
 - Setiap `category` karya harus cocok dengan ID kategori. Filter `all` menampilkan semua karya. `packageRef` harus cocok dengan ID paket agar tombol pemesanan berfungsi. Jalur `image` dihitung dari halaman HTML.
+- `state.album` menyimpan item dan daftar foto untuk satu tema. `state.photoIndex` menentukan foto aktif. Album asli memakai `image` diikuti `gallery`. Jika belum ada berkas tambahan, `detailCrops` berisi koordinat tengah X dan Y dalam persen dan lebar potongan persegi dalam persen lebar foto. Tombol Foto utuh membuka sumber aslinya.
 - Foto memakai `exif`, `lighting`, `backdrop`, dan `location`. Portofolio undangan memakai `catalogUrl` dan `packageRef` bernilai `paket-undangan`. Tautan katalog hanya muncul pada karya yang memiliki URL tersebut. Ketiadaan `exif` menyembunyikan panel spesifikasi. Uji perpindahan antara dua jenis karya karena dialog dipakai ulang.
 - Untuk `paket-undangan`, kalkulator langsung memakai harga paket. Pilihan peserta, latar, tambahan, jadwal foto, dan catatan sesi tidak masuk ke pesanan undangan. Formulir menyimpan pilihan masing-masing selama halaman terbuka.
 - `invitationDetails()` memasok data ringkasan dan pesan. Semua kanal memvalidasi isian undangan. Gunakan `textContent` untuk data pelanggan pada ringkasan.

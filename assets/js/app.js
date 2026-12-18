@@ -17,7 +17,7 @@ import {
   PRINT_SIZES,
   STUDIO_SERVICES_EXTRA,
   STUDIO_FAQS
-} from "./studio-data.js?v=20261219-2";
+} from "./studio-data.js?v=20261219-3";
 
 const idrFormatter = new Intl.NumberFormat("id-ID", {
   style: "currency",
@@ -33,7 +33,8 @@ function formatRupiah(amount) {
 const state = {
   activeCategory: "all",
   filteredPortfolio: [...PORTFOLIO_ITEMS],
-  lightboxIndex: 0,
+  album: null,
+  photoIndex: 0,
   activeBackdropId: STUDIO_BACKDROPS[0].id,
   selectedPackageId: "paket-wisuda",
   selectedWeddingTierId: "wedding-gold",
@@ -125,66 +126,117 @@ function renderPortfolioFilters() {
   });
 }
 
+function albumPhotos(item) {
+  const cover = { image: item.image, alt: item.title };
+  if (item.catalogUrl) return [cover];
+  if (item.gallery?.length) return [cover, ...item.gallery];
+  return [cover, ...(item.detailCrops || []).map((crop, index) => ({
+    image: item.image,
+    alt: `${item.title}, detail ${index + 1}`,
+    crop
+  }))];
+}
+
+function previewImage(photo) {
+  const image = `<img src="${photo.thumbnail || photo.image}" alt="" loading="lazy" />`;
+  if (!photo.crop) return image;
+  const [x, y, width] = photo.crop;
+  return `<span class="photo-crop" style="--x:${x}%;--y:${y}%;--size:${10000 / width}%">${image}</span>`;
+}
+
 function renderPortfolioGrid() {
   const grid = document.getElementById("portfolio-grid");
   if (!grid) return;
 
-  grid.innerHTML = state.filteredPortfolio
-    .map((item, idx) => {
-      const frameNo = String(idx + 1).padStart(2, "0");
-      return `
-        <article class="portfolio-card">
-          <button
-            type="button"
-            class="portfolio-card-btn"
-            data-index="${idx}"
-            aria-label="Lihat detail karya ${item.title}"
-          >
-            <div class="portfolio-thumb">
-              <img
-                src="${item.image}"
-                alt="${item.title} — ${item.categoryLabel}"
-                ${item.catalogUrl ? 'style="object-fit: contain"' : ""}
-                loading="lazy"
-              />
-              <span class="portfolio-frame-num">FRAME ${frameNo}</span>
-              <span class="portfolio-zoom-hint">${item.catalogUrl ? "Lihat Undangan" : "Detail EXIF &amp; Cahaya"} ↗</span>
-            </div>
-            <div class="portfolio-card-body">
-              <span class="portfolio-cat">${item.categoryLabel}</span>
-              <h3 class="portfolio-title">${item.title}</h3>
-              <span class="portfolio-exif">${item.catalogUrl ? "Pilih tema dan pesan undangan" : item.exif}</span>
-            </div>
-          </button>
-          ${item.catalogUrl ? `
-            <a class="btn btn-outline btn-sm" href="${item.catalogUrl}" target="_blank" rel="noopener noreferrer">
-              Lihat Katalog Undangan
-            </a>` : ""}
-        </article>
-      `;
-    })
-    .join("");
+  grid.innerHTML = state.filteredPortfolio.map((item, index) => {
+    const photos = albumPhotos(item);
+    const action = item.catalogUrl ? "Lihat undangan" : "Buka galeri";
+    return `
+      <article class="portfolio-card">
+        <button type="button" class="portfolio-card-btn" data-index="${index}"
+          aria-haspopup="dialog" aria-label="${action} ${item.title}">
+          <span class="portfolio-thumb ${item.catalogUrl ? "invitation-cover" : "album-cover"}">
+            ${photos.slice(0, 3).map(photo => `<span class="cover-cell">${previewImage(photo)}</span>`).join("")}
+          </span>
+          <span class="portfolio-card-body">
+            <span class="portfolio-cat">${item.categoryLabel}</span>
+            <span class="portfolio-title">${item.title}</span>
+          </span>
+        </button>
+        ${item.catalogUrl ? `
+          <a class="btn btn-outline btn-sm" href="${item.catalogUrl}" target="_blank" rel="noopener noreferrer">
+            Lihat Katalog Undangan
+          </a>` : ""}
+      </article>
+    `;
+  }).join("");
 
-  grid.querySelectorAll(".portfolio-card-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const index = Number(btn.dataset.index);
-      openLightbox(index);
-    });
+  grid.querySelectorAll(".portfolio-card-btn").forEach((button) => {
+    button.addEventListener("click", () => openLightbox(state.filteredPortfolio[button.dataset.index]));
   });
 }
 
-function updateLightboxView() {
-  const item = state.filteredPortfolio[state.lightboxIndex];
-  if (!item) return;
+function showThumbnails() {
+  const { item, photos } = state.album;
+  const grid = document.getElementById("lb-thumbnails");
+  document.getElementById("lb-detail").hidden = true;
+  document.getElementById("lb-back").hidden = true;
+  document.getElementById("lb-counter").textContent = photos.some(photo => photo.crop)
+    ? "Foto & detail" : `${photos.length} foto`;
+  grid.hidden = false;
+  grid.setAttribute("aria-label", item.title);
+  grid.children[state.photoIndex]?.focus();
+}
 
-  const total = state.filteredPortfolio.length;
-  const current = String(state.lightboxIndex + 1).padStart(2, "0");
-  const totalStr = String(total).padStart(2, "0");
+function showPhoto(index) {
+  const { item, photos } = state.album;
+  const photo = photos[index];
+  state.photoIndex = index;
+  document.getElementById("lb-thumbnails").hidden = true;
+  document.getElementById("lb-back").hidden = Boolean(item.catalogUrl);
+  const detail = document.getElementById("lb-detail");
+  detail.hidden = false;
+  detail.scrollTop = 0;
+  document.getElementById("lb-counter").textContent = item.catalogUrl
+    ? "Undangan Digital" : `${index + 1} / ${photos.length}`;
+  document.getElementById("lb-prev").hidden = photos.length < 2;
+  document.getElementById("lb-next").hidden = photos.length < 2;
 
-  document.getElementById("lb-counter").textContent = `FRAME ${current} / ${totalStr}`;
-  const imgEl = document.getElementById("lb-image");
-  imgEl.src = item.image;
-  imgEl.alt = item.title;
+  document.getElementById("lb-original").hidden = !photo.crop;
+  document.querySelector(".lb-specs").hidden = !item.exif || photo.image !== item.image;
+  const image = document.getElementById("lb-image");
+  image.src = photo.image;
+  image.alt = photo.alt || item.title;
+  const frame = image.parentElement;
+  frame.classList.toggle("photo-crop", Boolean(photo.crop));
+  if (photo.crop) {
+    const [x, y, width] = photo.crop;
+    frame.style.setProperty("--x", x + "%");
+    frame.style.setProperty("--y", y + "%");
+    frame.style.setProperty("--size", 10000 / width + "%");
+  }
+}
+
+function openLightbox(item) {
+  const dialog = document.getElementById("portfolio-lightbox");
+  const grid = document.getElementById("lb-thumbnails");
+  const photos = albumPhotos(item);
+  state.album = { item, photos };
+  state.photoIndex = 0;
+  dialog.setAttribute("aria-label", item.title);
+  if (item.catalogUrl) {
+    showPhoto(0);
+  } else {
+    dialog.style.setProperty("--album-width", Math.max(320, 48 + photos.length * 112) + "px");
+    grid.innerHTML = photos.map((photo, index) => `
+      <button class="album-thumb" type="button" data-photo="${index}"
+        aria-label="Buka ${photo.alt || item.title}, ${index + 1} dari ${photos.length}">
+        ${previewImage(photo)}
+      </button>
+    `).join("");
+    showThumbnails();
+    grid.scrollTop = 0;
+  }
 
   document.getElementById("lb-category").textContent = item.categoryLabel;
   document.getElementById("lb-title").textContent = item.title;
@@ -197,75 +249,62 @@ function updateLightboxView() {
   if (item.catalogUrl) catalogLink.href = item.catalogUrl;
   else catalogLink.removeAttribute("href");
 
-  document.querySelector(".lb-specs").hidden = !item.exif;
-  if (!item.exif) return;
-
-  document.getElementById("lb-exif").textContent = item.exif;
-  document.getElementById("lb-lighting").textContent = item.lighting;
-  document.getElementById("lb-backdrop").textContent = `${item.backdrop} (${item.location})`;
-}
-
-function openLightbox(index) {
-  const dialog = document.getElementById("portfolio-lightbox");
-  if (!dialog) return;
-
-  state.lightboxIndex = index;
-  updateLightboxView();
-
-  if (typeof dialog.showModal === "function") {
-    dialog.showModal();
-  } else {
-    dialog.setAttribute("open", "");
+  if (item.exif) {
+    document.getElementById("lb-exif").textContent = item.exif;
+    document.getElementById("lb-lighting").textContent = item.lighting;
+    document.getElementById("lb-backdrop").textContent = `${item.backdrop} (${item.location})`;
   }
+  dialog.showModal();
+  if (!item.catalogUrl) grid.firstElementChild.focus();
 }
 
 function initLightboxControls() {
   const dialog = document.getElementById("portfolio-lightbox");
   if (!dialog) return;
 
-  const closeBtn = document.getElementById("lb-close");
-  const prevBtn = document.getElementById("lb-prev");
-  const nextBtn = document.getElementById("lb-next");
+  const grid = document.getElementById("lb-thumbnails");
+  const back = document.getElementById("lb-back");
   const bookConceptBtn = document.getElementById("lb-book-concept");
-
-  const closeDialog = () => {
-    if (typeof dialog.close === "function") {
-      dialog.close();
-    } else {
-      dialog.removeAttribute("open");
-    }
-  };
-
   const stepPhoto = (delta) => {
-    const len = state.filteredPortfolio.length;
-    if (!len) return;
-    state.lightboxIndex = (state.lightboxIndex + delta + len) % len;
-    updateLightboxView();
+    const len = state.album.photos.length;
+    showPhoto((state.photoIndex + delta + len) % len);
   };
 
-  closeBtn.addEventListener("click", closeDialog);
-  prevBtn.addEventListener("click", () => stepPhoto(-1));
-  nextBtn.addEventListener("click", () => stepPhoto(1));
+  grid.addEventListener("click", (event) => {
+    const button = event.target.closest(".album-thumb");
+    if (!button) return;
+    showPhoto(Number(button.dataset.photo));
+    back.focus();
+  });
+  back.addEventListener("click", showThumbnails);
+  document.getElementById("lb-original").addEventListener("click", () => {
+    showPhoto(0);
+    back.focus();
+  });
+  document.getElementById("lb-close").addEventListener("click", () => dialog.close());
+  document.getElementById("lb-prev").addEventListener("click", () => stepPhoto(-1));
+  document.getElementById("lb-next").addEventListener("click", () => stepPhoto(1));
 
-  dialog.addEventListener("click", (e) => {
-    if (e.target === dialog) {
-      closeDialog();
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("cancel", (event) => {
+    if (!back.hidden) {
+      event.preventDefault();
+      showThumbnails();
     }
   });
-
-  document.addEventListener("keydown", (e) => {
-    if (!dialog.open) return;
-    if (e.key === "ArrowLeft") stepPhoto(-1);
-    if (e.key === "ArrowRight") stepPhoto(1);
+  dialog.addEventListener("keydown", (event) => {
+    if (back.hidden) return;
+    if (event.key === "ArrowLeft") stepPhoto(-1);
+    if (event.key === "ArrowRight") stepPhoto(1);
   });
 
   bookConceptBtn.addEventListener("click", () => {
-    const item = state.filteredPortfolio[state.lightboxIndex];
-    closeDialog();
-    if (item) {
-      const note = item.catalogUrl ? "" : `Referensi karya: "${item.title}" (${item.backdrop})`;
-      selectPackageInCalculator(item.packageRef, note);
-    }
+    const { item } = state.album;
+    dialog.close();
+    const note = item.catalogUrl ? "" : `Referensi karya: "${item.title}" (${item.backdrop})`;
+    selectPackageInCalculator(item.packageRef, note);
   });
 }
 

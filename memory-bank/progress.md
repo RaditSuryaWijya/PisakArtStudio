@@ -8,7 +8,13 @@
 | `7207644` | Penambahan Undangan Digital beserta filter dan aset WebP. Pembaruan daftar layanan tambahan. |
 | `13cedd3` | Pertukaran warna `--bg-canvas` dan `--bg-alt` serta perubahan konfigurasi nomor WhatsApp. |
 
-## Pemesanan undangan setelah `3720bff`
+## Galeri setelah `f493ef3`
+
+- Enam kolase membuka thumbnail tanpa judul. Tombol Galeri dan Esc kembali ke pilihan terakhir. Navigasi foto terbatas pada album aktif.
+- Foto tambahan studio belum tersedia. Album memakai foto asli dan beberapa potongan dari sumber tersebut. Uji daftar panjang memakai data simulasi.
+- Uji lokal mencakup filter, tampilan foto penuh, navigasi, pemesanan konsep, dan pemesanan Undangan Digital.
+
+## Pemesanan undangan pada `f493ef3`
 
 - Tujuh paket tersedia, termasuk Undangan Digital seharga Rp130.000. Formulir khusus dan ringkasan terhubung ke portofolio dan kartu paket.
 - Di Chrome lokal pada lebar 320, 390, dan 1366 piksel, 47 pilihan cocok dengan kategori dan nama dari katalog. Harga tetap sama saat tema berubah. Uji perpindahan paket, tanggal lampau, lokasi kosong, serta draf WhatsApp, email, dan salin teks lulus. Pengujian memakai simulasi tujuan tanpa mengirim pesan.
