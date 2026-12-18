@@ -34,7 +34,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261219-1" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261219-2" />
 
   <!-- Structured Data: PhotographyBusiness / LocalBusiness -->
   <script type="application/ld+json">
@@ -234,7 +234,7 @@
             <h2 class="section-title">Karya yang bernapas dalam <em>detail</em> dan emosi jujur.</h2>
           </div>
           <p class="section-desc">
-            Buka foto untuk melihat detail pemotretan dan memesan konsep serupa. Untuk undangan digital, jelajahi katalog dan pilih tema yang sesuai dengan acara Anda.
+            Buka foto untuk melihat detail pemotretan dan memesan konsep serupa. Untuk undangan digital, jelajahi katalog, pilih tema, lalu lengkapi detail acara Anda.
           </p>
         </div>
 
@@ -325,7 +325,7 @@
             <h2 class="section-title">Investasi transparan untuk <em>kenangan</em> seumur hidup.</h2>
           </div>
           <p class="section-desc">
-            Seluruh paket sudah mencakup arahan gaya di studio, seleksi &amp; penyelarasan warna profesional, serta pengiriman file resolusi tinggi melalui Google Drive.
+            Pilih paket foto, dokumentasi pernikahan, atau undangan digital. Lihat rincian layanan dan sesuaikan pesanan sebelum menghubungi studio.
           </p>
         </div>
 
@@ -354,10 +354,10 @@
         <!-- Interactive Session Estimator & WhatsApp Reservation Builder -->
         <div class="calculator-shell" id="kalkulator-booking">
           <div class="calculator-intro">
-            <span class="eyebrow">KALKULATOR SESI &amp; RESERVASI JADWAL</span>
-            <h3 class="calculator-heading">Susun kebutuhan pemotretan &amp; kirim jadwal ke WhatsApp.</h3>
+            <span class="eyebrow">KALKULATOR PAKET &amp; PEMESANAN</span>
+            <h3 class="calculator-heading">Sesuaikan pesanan Anda.</h3>
             <p>
-              Sesuaikan paket, jumlah anggota yang ikut berfoto, konsep latar, hingga tambahan cetak bingkai. Estimasi biaya dihitung seketika secara transparan.
+              Pilih layanan dan lengkapi detailnya. Periksa ringkasan biaya sebelum mengirim pesanan melalui WhatsApp atau email.
             </p>
           </div>
 
@@ -370,6 +370,39 @@
                   <!-- Diisi oleh app.js -->
                 </select>
               </div>
+
+              <fieldset class="form-fieldset invitation-fields" id="invitation-fields" hidden disabled>
+                <legend class="form-label">Detail Undangan Digital</legend>
+                <div class="form-group">
+                  <label class="form-label" for="invitation-theme">Tema Undangan</label>
+                  <select id="invitation-theme" name="invitationTheme" class="form-select" required>
+                    <option value="">Pilih tema sesuai jenis acara</option>
+                  </select>
+                  <a id="invitation-catalog" target="_blank" rel="noopener noreferrer">Lihat katalog tema di tab baru</a>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="invitation-names">Nama yang Dicantumkan di Undangan</label>
+                  <input class="form-input" id="invitation-names" name="invitationNames" type="text" placeholder="Nama mempelai atau anak" required pattern=".*\S.*" />
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label" for="invitation-date">Tanggal Acara</label>
+                    <input class="form-input" id="invitation-date" name="invitationDate" type="date" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="invitation-time">Jam Mulai (WITA)</label>
+                    <input class="form-input" id="invitation-time" name="invitationTime" type="time" required />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="invitation-place">Lokasi Acara</label>
+                  <input class="form-input" id="invitation-place" name="invitationPlace" type="text" placeholder="Nama tempat dan alamat lengkap" required pattern=".*\S.*" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="invitation-notes">Catatan Undangan (Opsional)</label>
+                  <textarea class="form-textarea" id="invitation-notes" name="invitationNotes" rows="3" placeholder="Misalnya jadwal akad dan resepsi yang berbeda, tautan peta, atau pesan untuk tamu"></textarea>
+                </div>
+              </fieldset>
 
               <!-- Conditional: Wedding Sub-Package Selector -->
               <div class="form-group wedding-tier-field" id="wedding-tier-group" hidden>
@@ -446,10 +479,11 @@
 
               <div class="form-row-2">
                 <div class="form-group">
-                  <label for="calc-name" class="form-label">Nama Lengkap Pemesan / Mempelai</label>
+                  <label for="calc-name" class="form-label">Nama Lengkap Pemesan</label>
                   <input
                     type="text"
                     id="calc-name"
+                    pattern=".*\S.*"
                     name="clientName"
                     placeholder="Contoh: Rizky &amp; Aulia"
                     class="form-input"
@@ -468,7 +502,7 @@
                 </div>
               </div>
 
-              <div class="form-group">
+              <div class="form-group" id="session-notes-group">
                 <label for="calc-notes" class="form-label" id="calc-notes-label">Catatan Konsep / Lokasi Acara</label>
                 <textarea
                   id="calc-notes"
@@ -484,7 +518,7 @@
             <aside class="calc-summary" aria-label="Ringkasan Estimasi Biaya">
               <div class="summary-sheet">
                 <div class="summary-top">
-                  <span class="mono-tag">LEMBAR ESTIMASI SESI · PISAK ART</span>
+                  <span class="mono-tag">RINGKASAN PESANAN · PISAK ART</span>
                   <h4 class="summary-pkg-name" id="sum-pkg-name">Portrait, Wisuda &amp; Couple</h4>
                   <p class="summary-pkg-meta" id="sum-pkg-meta">Estimasi durasi ~45 menit · 2 orang</p>
                 </div>
@@ -496,13 +530,13 @@
                 <div class="summary-total-box">
                   <div>
                     <span class="total-label">Estimasi Total Biaya</span>
-                    <small class="total-note">Pembayaran / DP dilakukan setelah jadwal dikonfirmasi admin</small>
+                    <small class="total-note">Pembayaran atau DP setelah konfirmasi admin</small>
                   </div>
                   <strong class="total-amount" id="sum-total">Rp 350.000</strong>
                 </div>
 
                 <div class="summary-deliverables">
-                  <span class="detail-label">Termasuk dalam sesi Anda:</span>
+                  <span class="detail-label">Termasuk dalam paket Anda</span>
                   <ul class="mini-deliverables" id="sum-deliverables"></ul>
                 </div>
 
@@ -512,7 +546,7 @@
                       <path d="M20.5 11.8C20.5 16.5 16.7 20.3 12 20.3C10.5 20.3 9.1 19.9 7.9 19.2L3.5 20.5L4.8 16.2C4 14.9 3.5 13.4 3.5 11.8C3.5 7.1 7.3 3.3 12 3.3C16.7 3.3 20.5 7.1 20.5 11.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
                       <path d="M9.3 8.8C9.1 8.4 8.9 8.4 8.7 8.4H8.2C8 8.4 7.7 8.5 7.5 8.7C7.2 9 6.7 9.5 6.7 10.5C6.7 11.5 7.5 12.5 7.6 12.7C7.7 12.8 9.1 15 11.3 15.8C13.1 16.5 13.5 16.4 13.9 16.3C14.3 16.2 15.1 15.8 15.3 15.3C15.5 14.8 15.5 14.4 15.4 14.3C15.3 14.2 15.1 14.1 14.8 14C14.5 13.8 13.6 13.4 13.4 13.3C13.2 13.2 13 13.2 12.9 13.4C12.7 13.6 12.3 14.1 12.2 14.2C12.1 14.4 11.9 14.4 11.7 14.3C11.4 14.1 10.7 13.9 9.8 13.1C9.1 12.5 8.7 11.7 8.5 11.5C8.4 11.3 8.5 11.1 8.6 11C8.8 10.9 8.9 10.7 9 10.6C9.1 10.4 9.2 10.3 9.3 10.2C9.4 10 9.3 9.9 9.3 9.7C9.2 9.6 8.8 8.6 8.6 8.2" fill="currentColor"/>
                     </svg>
-                    <span>Kirim Reservasi via WhatsApp</span>
+                    <span>Kirim Pesanan via WhatsApp</span>
                   </button>
 
                   <div class="summary-sub-actions">
@@ -869,6 +903,6 @@
   <!-- Toast Feedback Banner -->
   <div class="toast" id="studio-toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="assets/js/app.js?v=20261219-1"></script>
+  <script type="module" src="assets/js/app.js?v=20261219-2"></script>
 </body>
 </html>

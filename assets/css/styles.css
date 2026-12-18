@@ -1447,6 +1447,26 @@ em {
   padding: 0;
 }
 
+.invitation-fields {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.invitation-fields legend {
+  margin-bottom: 0.85rem;
+  color: var(--accent);
+}
+
+.invitation-fields a {
+  align-self: flex-start;
+  font-size: 0.85rem;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .form-label {
   font-size: 0.85rem;
   font-weight: 600;
@@ -1635,6 +1655,12 @@ em {
   font-size: 0.8rem;
   color: var(--ink-primary);
   white-space: nowrap;
+}
+
+.summary-breakdown .invitation-detail span:last-child {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: right;
 }
 
 .summary-total-box {

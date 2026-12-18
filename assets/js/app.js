@@ -7,6 +7,8 @@ import {
   STUDIO_CONFIG,
   PORTFOLIO_CATEGORIES,
   PORTFOLIO_ITEMS,
+  INVITATION_CATALOG_URL,
+  INVITATION_THEMES,
   STUDIO_BACKDROPS,
   STUDIO_PACKAGES,
   WEDDING_CEREMONIES,
@@ -15,7 +17,7 @@ import {
   PRINT_SIZES,
   STUDIO_SERVICES_EXTRA,
   STUDIO_FAQS
-} from "./studio-data.js?v=20261219-1";
+} from "./studio-data.js?v=20261219-2";
 
 const idrFormatter = new Intl.NumberFormat("id-ID", {
   style: "currency",
@@ -141,17 +143,17 @@ function renderPortfolioGrid() {
             <div class="portfolio-thumb">
               <img
                 src="${item.image}"
-                alt="${item.title} — ${item.theme ?? item.categoryLabel}"
-                ${item.theme ? 'style="object-fit: contain"' : ""}
+                alt="${item.title} — ${item.categoryLabel}"
+                ${item.catalogUrl ? 'style="object-fit: contain"' : ""}
                 loading="lazy"
               />
               <span class="portfolio-frame-num">FRAME ${frameNo}</span>
-              <span class="portfolio-zoom-hint">${item.theme ? "Lihat Undangan" : "Detail EXIF &amp; Cahaya"} ↗</span>
+              <span class="portfolio-zoom-hint">${item.catalogUrl ? "Lihat Undangan" : "Detail EXIF &amp; Cahaya"} ↗</span>
             </div>
             <div class="portfolio-card-body">
               <span class="portfolio-cat">${item.categoryLabel}</span>
               <h3 class="portfolio-title">${item.title}</h3>
-              <span class="portfolio-exif">${item.theme ?? item.exif}</span>
+              <span class="portfolio-exif">${item.catalogUrl ? "Pilih tema dan pesan undangan" : item.exif}</span>
             </div>
           </button>
           ${item.catalogUrl ? `
@@ -190,7 +192,7 @@ function updateLightboxView() {
   const catalogLink = document.getElementById("lb-catalog");
   catalogLink.hidden = !item.catalogUrl;
   document.getElementById("lb-book-concept").textContent = item.catalogUrl
-    ? "Lihat Paket Pernikahan"
+    ? "Pesan Undangan Digital"
     : "Booking Konsep Seperti Ini";
   if (item.catalogUrl) catalogLink.href = item.catalogUrl;
   else catalogLink.removeAttribute("href");
@@ -261,7 +263,8 @@ function initLightboxControls() {
     const item = state.filteredPortfolio[state.lightboxIndex];
     closeDialog();
     if (item) {
-      selectPackageInCalculator(item.packageRef, `Referensi karya: "${item.title}" (${item.theme ?? item.backdrop})`);
+      const note = item.catalogUrl ? "" : `Referensi karya: "${item.title}" (${item.backdrop})`;
+      selectPackageInCalculator(item.packageRef, note);
     }
   });
 }
@@ -340,6 +343,10 @@ function initBackdropAction() {
   useBtn.addEventListener("click", () => {
     const active = STUDIO_BACKDROPS.find((b) => b.id === state.activeBackdropId);
     if (!active) return;
+    if (state.selectedPackageId === "paket-undangan") {
+      showToast("Pilih paket foto terlebih dahulu. Pilihan ini tidak berlaku untuk undangan digital.");
+      return;
+    }
     const backdropSelect = document.getElementById("calc-backdrop");
     if (backdropSelect) {
       backdropSelect.value = active.name;
@@ -375,9 +382,11 @@ function renderPackagesGrid() {
     const priceLabel = pkg.pricePrefix
       ? `${pkg.pricePrefix} ${formatRupiah(pkg.price)}`
       : formatRupiah(pkg.price);
-    const btnLabel = pkg.isWedding
-      ? "Lihat 4 Paket Wedding &amp; Atur Jadwal"
-      : "Pilih &amp; Sesuaikan Paket";
+    const btnLabel = pkg.id === "paket-undangan"
+      ? "Pilih Tema &amp; Pesan Undangan"
+      : pkg.isWedding
+        ? "Lihat 4 Paket Wedding &amp; Atur Jadwal"
+        : "Pilih &amp; Sesuaikan Paket";
 
     return `
       <article class="package-card ${pkg.popular ? "is-popular" : ""}">
@@ -483,7 +492,7 @@ function selectPackageInCalculator(pkgId, optionalNote = "") {
   // Sesuaikan jumlah peserta default yang wajar ketika berganti paket
   if (pkg.id === "paket-pasfoto") {
     state.personsCount = 1;
-  } else if (state.personsCount > pkg.includedPersons) {
+  } else if (pkg.includedPersons != null && state.personsCount > pkg.includedPersons) {
     state.personsCount = Math.min(pkg.includedPersons, 2);
   }
   const personsInput = document.getElementById("calc-persons");
@@ -506,6 +515,15 @@ function selectPackageInCalculator(pkgId, optionalNote = "") {
 
 function syncCalculatorModeUI() {
   const isWedding = state.selectedPackageId === "paket-wedding";
+  const isInvitation = state.selectedPackageId === "paket-undangan";
+  const invitationFields = document.getElementById("invitation-fields");
+  invitationFields.hidden = !isInvitation;
+  invitationFields.disabled = !isInvitation;
+  const addons = document.getElementById("addons-fieldset");
+  addons.hidden = isInvitation;
+  addons.disabled = isInvitation;
+  document.getElementById("session-notes-group").hidden = isInvitation;
+  document.getElementById("calc-date").disabled = isInvitation || isWedding;
   const weddingTierGroup = document.getElementById("wedding-tier-group");
   const weddingScheduleFields = document.getElementById("wedding-schedule-fields");
   const studioOnlyFields = document.getElementById("studio-only-fields");
@@ -513,9 +531,12 @@ function syncCalculatorModeUI() {
   const notesLabel = document.getElementById("calc-notes-label");
 
   if (weddingTierGroup) weddingTierGroup.hidden = !isWedding;
-  if (weddingScheduleFields) weddingScheduleFields.hidden = !isWedding;
-  if (studioOnlyFields) studioOnlyFields.hidden = isWedding;
-  if (studioScheduleFields) studioScheduleFields.hidden = isWedding;
+  if (weddingScheduleFields) {
+    weddingScheduleFields.hidden = !isWedding;
+    weddingScheduleFields.disabled = !isWedding;
+  }
+  if (studioOnlyFields) studioOnlyFields.hidden = isWedding || isInvitation;
+  if (studioScheduleFields) studioScheduleFields.hidden = isWedding || isInvitation;
   if (notesLabel) {
     notesLabel.textContent = isWedding
       ? "Alamat / Lokasi Acara (Nyorong, Akad & Resepsi) & Catatan"
@@ -604,6 +625,36 @@ function renderWeddingEventsInputs(minDateIso) {
   });
 }
 
+function initInvitationForm() {
+  const select = document.getElementById("invitation-theme");
+  for (const [event, themes] of Object.entries(INVITATION_THEMES)) {
+    const group = document.createElement("optgroup");
+    group.label = event;
+    for (const theme of themes) group.append(new Option(theme, theme));
+    select.append(group);
+  }
+  document.getElementById("invitation-catalog").href = INVITATION_CATALOG_URL;
+  document.getElementById("invitation-date").min = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Asia/Makassar"
+  }).format(new Date());
+  document.getElementById("invitation-fields").addEventListener("input", recalculateSession);
+}
+
+// Gunakan rincian yang sama untuk ringkasan layar dan semua kanal pemesanan.
+function invitationDetails() {
+  const select = document.getElementById("invitation-theme");
+  const date = document.getElementById("invitation-date").value;
+  const time = document.getElementById("invitation-time").value;
+  return [
+    ["Jenis acara", select.selectedOptions[0]?.closest("optgroup")?.label],
+    ["Tema", select.value],
+    ["Nama di undangan", document.getElementById("invitation-names").value.trim()],
+    ["Tanggal", date && date.split("-").reverse().join("/")],
+    ["Waktu", time && `${time} WITA`],
+    ["Lokasi", document.getElementById("invitation-place").value.trim()]
+  ];
+}
+
 function initCalculatorForm() {
   const pkgSelect = document.getElementById("calc-package");
   const weddingTierSelect = document.getElementById("calc-wedding-tier");
@@ -615,6 +666,8 @@ function initCalculatorForm() {
   const dateInput = document.getElementById("calc-date");
 
   if (!pkgSelect || !addonsContainer) return;
+
+  initInvitationForm();
 
   // Isi dropdown paket utama
   pkgSelect.innerHTML = STUDIO_PACKAGES.map((pkg) => {
@@ -711,9 +764,14 @@ function initCalculatorForm() {
     });
   });
 
-  document.getElementById("btn-book-wa")?.addEventListener("click", handleWhatsAppBooking);
-  document.getElementById("btn-copy-brief")?.addEventListener("click", handleCopyBrief);
-  document.getElementById("btn-book-email")?.addEventListener("click", handleEmailBooking);
+  const form = document.getElementById("booking-form");
+  const onBooking = (action) => () => {
+    if (state.selectedPackageId === "paket-undangan" && !form.reportValidity()) return;
+    action();
+  };
+  document.getElementById("btn-book-wa").addEventListener("click", onBooking(handleWhatsAppBooking));
+  document.getElementById("btn-copy-brief").addEventListener("click", onBooking(handleCopyBrief));
+  document.getElementById("btn-book-email").addEventListener("click", onBooking(handleEmailBooking));
 
   syncCalculatorModeUI();
   recalculateSession();
@@ -721,6 +779,9 @@ function initCalculatorForm() {
 
 function computeCalculation() {
   const pkg = STUDIO_PACKAGES.find((p) => p.id === state.selectedPackageId) || STUDIO_PACKAGES[1];
+  if (pkg.id === "paket-undangan") {
+    return { pkg, isInvitation: true, totalCost: pkg.price };
+  }
   const isWedding = pkg.id === "paket-wedding";
   const weddingTier = isWedding
     ? WEDDING_TIERS.find((t) => t.id === state.selectedWeddingTierId) || WEDDING_TIERS[3]
@@ -780,6 +841,7 @@ function formatWeddingScheduleLines(forHtml = false) {
 function recalculateSession() {
   const {
     pkg,
+    isInvitation,
     isWedding,
     weddingTier,
     basePrice,
@@ -789,6 +851,26 @@ function recalculateSession() {
     totalCost,
     totalMinutes
   } = computeCalculation();
+
+  if (isInvitation) {
+    document.getElementById("sum-pkg-name").textContent = pkg.name;
+    document.getElementById("sum-pkg-meta").textContent = "Satu harga untuk semua tema";
+    const rows = invitationDetails().map(([label, value]) => {
+      const row = document.createElement("li");
+      row.className = "invitation-detail";
+      const key = document.createElement("span");
+      const detail = document.createElement("span");
+      key.textContent = label;
+      detail.textContent = value || "Belum diisi";
+      row.append(key, detail);
+      return row;
+    });
+    document.getElementById("sum-breakdown").replaceChildren(...rows);
+    document.getElementById("sum-total").textContent = formatRupiah(totalCost);
+    document.getElementById("sum-deliverables").innerHTML = pkg.deliverables
+      .map((item) => `<li>${item}</li>`).join("");
+    return;
+  }
 
   const hintEl = document.getElementById("persons-hint");
   if (hintEl && !isWedding) {
@@ -858,10 +940,22 @@ function recalculateSession() {
 }
 
 function buildReservationBrief() {
-  const { pkg, isWedding, weddingTier, extraPersons, chosenAddons, totalCost, totalMinutes } =
+  const { pkg, isInvitation, isWedding, weddingTier, extraPersons, chosenAddons, totalCost, totalMinutes } =
     computeCalculation();
   const clientName = document.getElementById("calc-name")?.value.trim() || "(Belum diisi)";
   const clientPhone = document.getElementById("calc-phone")?.value.trim();
+  if (isInvitation) {
+    const notes = document.getElementById("invitation-notes").value.trim();
+    return [
+      `Halo Admin *${STUDIO_CONFIG.name}*, saya ingin memesan *${pkg.name}*.`,
+      `Nama pemesan: ${clientName}`,
+      clientPhone && `Kontak WhatsApp: ${clientPhone}`,
+      ...invitationDetails().map(([label, value]) => `${label}: ${value}`),
+      notes && `Catatan: ${notes}`,
+      `Total biaya: ${formatRupiah(totalCost)}`,
+      "Mohon konfirmasi pesanan dan informasi selanjutnya. Terima kasih."
+    ].filter(Boolean).join("\n");
+  }
   const notesVal = document.getElementById("calc-notes")?.value.trim();
 
   const addonsText =
@@ -944,12 +1038,14 @@ async function handleWhatsAppBooking() {
   const nameInput = document.getElementById("calc-name");
   if (nameInput && !nameInput.value.trim()) {
     nameInput.focus();
-    showToast("Mohon isi Nama Lengkap Pemesan terlebih dahulu sebelum mengirim jadwal.");
+    showToast("Mohon isi nama lengkap pemesan terlebih dahulu.");
     return;
   }
 
   const brief = buildReservationBrief();
-  const cleanPhone = (STUDIO_CONFIG.contact.whatsappPhone || "").replace(/\D/g, "");
+  const cleanPhone = (STUDIO_CONFIG.contact.whatsappPhone || "")
+    .replace(/\D/g, "")
+    .replace(/^0/, "62");
 
   if (cleanPhone.length >= 9) {
     const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(brief)}`;
@@ -977,7 +1073,7 @@ async function handleCopyBrief() {
 function handleEmailBooking() {
   const { pkg } = computeCalculation();
   const clientName = document.getElementById("calc-name")?.value.trim() || "Klien Studio";
-  const subject = `Reservasi Sesi Foto (${pkg.name}) — ${clientName}`;
+  const subject = `Pemesanan ${pkg.name} — ${clientName}`;
   const body = buildReservationBrief().replace(/\*/g, "");
   window.location.href = `mailto:${STUDIO_CONFIG.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
@@ -1086,6 +1182,10 @@ function initPrintControls() {
     const sizeObj = PRINT_SIZES.find((s) => s.id === state.selectedPrintId);
     if (!sizeObj) return;
     const orientLabel = state.printOrientation === "landscape" ? "Landscape" : "Portrait";
+    if (state.selectedPackageId === "paket-undangan") {
+      showToast("Pilih paket foto terlebih dahulu. Pilihan ini tidak berlaku untuk undangan digital.");
+      return;
+    }
     const noteLine = `Request cetak tambahan: Ukuran ${sizeObj.code} (${sizeObj.cmWidth}×${sizeObj.cmHeight} cm, ${orientLabel}) + Bingkai.`;
     const notesEl = document.getElementById("calc-notes");
     if (notesEl) {

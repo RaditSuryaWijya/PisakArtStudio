@@ -7,6 +7,7 @@
 | Area | Sumber data | Kode yang perlu diperiksa |
 | --- | --- | --- |
 | Portofolio | `PORTFOLIO_CATEGORIES`, `PORTFOLIO_ITEMS` | `renderPortfolioFilters`, `renderPortfolioGrid`, `updateLightboxView` |
+| Undangan digital | `INVITATION_THEMES`, `INVITATION_CATALOG_URL`, `paket-undangan` | `initInvitationForm`, `invitationDetails`, `syncCalculatorModeUI` |
 | Latar dan palet | `STUDIO_BACKDROPS` | `renderBackdropExplorer`, `updateBackdropStage` |
 | Paket dan tambahan | `STUDIO_PACKAGES`, `CALCULATOR_ADDONS` | `selectPackageInCalculator`, `computeCalculation`, `recalculateSession` |
 | Pernikahan | `WEDDING_TIERS`, `WEDDING_CEREMONIES` | `renderWeddingTiersCatalog`, `renderWeddingEventsInputs`, `formatWeddingScheduleLines` |
@@ -17,7 +18,9 @@
 ## Hubungan yang perlu dijaga
 
 - Setiap `category` karya harus cocok dengan ID kategori. Filter `all` menampilkan semua karya. `packageRef` harus cocok dengan ID paket agar tombol pemesanan berfungsi. Jalur `image` dihitung dari halaman HTML.
-- Foto memakai `exif`, `lighting`, `backdrop`, dan `location`. Desain undangan memakai `theme` dan `catalogUrl`. Tautan katalog hanya muncul pada karya yang memiliki URL tersebut. Ketiadaan `exif` menyembunyikan panel spesifikasi. Uji perpindahan antara dua jenis karya karena dialog dipakai ulang.
+- Foto memakai `exif`, `lighting`, `backdrop`, dan `location`. Portofolio undangan memakai `catalogUrl` dan `packageRef` bernilai `paket-undangan`. Tautan katalog hanya muncul pada karya yang memiliki URL tersebut. Ketiadaan `exif` menyembunyikan panel spesifikasi. Uji perpindahan antara dua jenis karya karena dialog dipakai ulang.
+- Untuk `paket-undangan`, kalkulator langsung memakai harga paket. Pilihan peserta, latar, tambahan, jadwal foto, dan catatan sesi tidak masuk ke pesanan undangan. Formulir menyimpan pilihan masing-masing selama halaman terbuka.
+- `invitationDetails()` memasok data ringkasan dan pesan. Semua kanal memvalidasi isian undangan. Gunakan `textContent` untuk data pelanggan pada ringkasan.
 - Harga sesi biasa adalah harga dasar ditambah biaya peserta di atas kuota dan tambahan terpilih. Untuk `paket-wedding`, harga berasal dari tingkat paket tanpa biaya peserta ekstra. `addon-extra-backdrop` menambah 25 menit.
 - Pilihan awal mengacu pada `paket-wisuda`, `wedding-gold`, `16r`, dan latar pertama. Periksa inisialisasi `state` jika mengganti ID atau urutan data.
 - Tautan kontak, teks layanan, dan informasi lokasi juga ditulis langsung di `index.html` termasuk JSON-LD serta di `_redirects`. Periksa setiap salinan yang relevan saat mengubah informasi bisnis.

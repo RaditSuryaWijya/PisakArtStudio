@@ -46,6 +46,30 @@ export const STUDIO_CONFIG = {
   }
 };
 
+export const INVITATION_CATALOG_URL = "https://kirimundangan.net/katalog/";
+
+// Daftar tema dari katalog per 19 Desember 2026, dikelompokkan menurut jenis acara.
+export const INVITATION_THEMES = {
+  "Pernikahan": [
+    "Adat Batak", "Adat Jawa 01", "Adat Jawa 02", "Adat Lampung", "Adat Minang",
+    "Adat Sunda", "Art 01", "Art 02", "Art 03", "Art 04",
+    "Art 05", "Elegan 01", "Elegan 02", "Elegan 03", "Elegan 04",
+    "Elegan 05", "Elegan 06", "Elegan 07", "Floral 01", "Floral 02",
+    "Floral 03", "Floral 04", "Floral 05", "Floral 06", "Floral 07",
+    "Premium 01", "Premium 02", "Premium 03", "Premium 04", "Premium 05",
+    "Premium 06", "Premium 07"
+  ],
+  "Khitan": [
+    "Khitan 1", "Khitan 2", "Khitan 3", "Khitan 4", "Khitan 5"
+  ],
+  "Aqiqah": [
+    "Tema Aqiqah 1", "Tema Aqiqah 2", "Tema Aqiqah 3", "Tema Aqiqah 4", "Tema Aqiqah 5"
+  ],
+  "Ulang Tahun": [
+    "Ulang Tahun 1", "Ulang Tahun 2", "Ulang Tahun 3", "Ulang Tahun 4", "Ulang Tahun 5"
+  ]
+};
+
 export const PORTFOLIO_CATEGORIES = [
   { id: "all", label: "Semua Karya" },
   { id: "wisuda", label: "Portrait & Wisuda" },
@@ -157,12 +181,11 @@ export const PORTFOLIO_ITEMS = [
     id: "karya-undangan-01",
     title: "Undangan Digital",
     category: "undangan",
-    categoryLabel: "Undangan Pernikahan",
+    categoryLabel: "Website Acara",
     image: "assets/images/portfolio-undangan.webp",
-    theme: "Tema Elegan 01",
-    packageRef: "paket-wedding",
-    catalogUrl: "https://kirimundangan.net/katalog/",
-    story: "Tema Elegan 01 memadukan potret kedua mempelai dengan nuansa krem dan aksen emas. Tamu dapat melihat jadwal akad dan resepsi serta membuka peta lokasi langsung dari undangan. Jelajahi katalog untuk menemukan tema lain yang sesuai dengan konsep pernikahan Anda."
+    packageRef: "paket-undangan",
+    catalogUrl: INVITATION_CATALOG_URL,
+    story: "Undangan digital adalah undangan berbentuk halaman web yang bisa Anda bagikan melalui WhatsApp atau media sosial. Dengan membuka tautannya, tamu dapat melihat tanggal, waktu, dan lokasi acara langsung dari ponsel. Pilih tema untuk pernikahan, khitan, aqiqah, atau ulang tahun, lalu lengkapi detail acara Anda."
   }
 ];
 
@@ -364,6 +387,18 @@ export const STUDIO_PACKAGES = [
       "Styling properti dasar studio, pencahayaan multi-strobe tajam & akurat warna",
       "15–20 foto produk siap pakai untuk katalog Instagram, marketplace & banner cetak",
       "Lisensi penggunaan komersial penuh untuk promosi brand Anda"
+    ]
+  },
+  {
+    id: "paket-undangan",
+    name: "Undangan Digital",
+    subtitle: "Undangan website untuk pernikahan, khitan, aqiqah, dan ulang tahun",
+    price: 130000,
+    unit: "undangan",
+    deliverables: [
+      "Desain pilihan dari katalog undangan",
+      "Nama, jadwal, dan lokasi sesuai acara Anda",
+      "Tautan undangan yang bisa dibagikan lewat WhatsApp"
     ]
   }
 ];

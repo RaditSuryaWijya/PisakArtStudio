@@ -4,9 +4,9 @@ Pisak Art Studio adalah situs publik studio foto di Kelurahan Kuang, Taliwang, K
 
 ## Ruang lingkup
 
-- Menampilkan karya fotografi dan contoh undangan digital, pilihan latar studio, serta rekomendasi warna pakaian.
+- Menampilkan karya fotografi dan katalog undangan digital, pilihan latar studio, serta rekomendasi warna pakaian.
 - Menjelaskan paket foto, dokumentasi pernikahan adat Sumbawa, biaya tambahan, dan pilihan cetak.
-- Menyiapkan ringkasan permintaan reservasi untuk WhatsApp, salin teks, atau email.
+- Menyiapkan ringkasan pesanan undangan digital dan reservasi foto untuk WhatsApp, salin teks, atau email.
 - Menyediakan FAQ, layanan kreatif lain, kontak, dan petunjuk arah.
 
 Harga yang dihitung adalah estimasi. Pelanggan dan studio mengonfirmasi jadwal secara langsung. Repositori ini tidak menyediakan kalender ketersediaan, pembayaran daring, atau penyimpanan pesanan.

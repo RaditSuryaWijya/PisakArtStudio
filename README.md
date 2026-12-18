@@ -14,6 +14,7 @@ Website resmi **Pisak Art Studio** (Kelurahan Kuang, Kec. Taliwang, Kab. Sumbawa
 1. **Galeri Lookbook Terkurasi & Darkroom EXIF Lightbox**
    - Filter kategori instan (*Portrait & Wisuda*, *Keluarga & Maternity*, *Wedding & Adat*, *Prewedding Outdoor*, *Produk & Komersial*, *Undangan Digital*).
    - Kartu dan detail Undangan Digital membuka [katalog tema undangan](https://kirimundangan.net/katalog/) di tab baru.
+   - Tombol pemesanan Undangan Digital memilih paket mandiri Rp130.000 per undangan. Formulir menampilkan tema berdasarkan jenis acara, nama pada undangan, jadwal WITA, tempat, dan catatan.
    - Tampilan penuh (*Lightbox*) yang memuat spesifikasi lensa/EXIF, skema *lighting* studio, jenis *backdrop*, serta tombol **"Booking Konsep Seperti Ini"** yang langsung terhubung ke kalkulator sesi.
 2. **Simulasi Konsep Latar (*Backdrop*) & Harmoni Warna Busana**
    - Memudahkan klien mengecek karakter *backdrop* studio beserta palet warna baju (*wardrobe swatches*) yang direkomendasikan sebelum datang memotret.
@@ -37,6 +38,7 @@ Website resmi **Pisak Art Studio** (Kelurahan Kuang, Kec. Taliwang, Kab. Sumbawa
 Seluruh data bisnis terpusat di satu file yang mudah diedit:
 - **`assets/js/studio-data.js`**
   - Untuk mengaktifkan pengisian teks pesan otomatis lewat `wa.me`, cukup isi nomor WhatsApp berawalan `62` pada `STUDIO_CONFIG.contact.whatsappPhone` (misal: `"6281234567890"`).
+  - Daftar tema di `INVITATION_THEMES` adalah salinan lokal [katalog](https://kirimundangan.net/katalog/). Saat katalog berubah, sesuaikan nama tema per kategori dan perbarui versi impor di `assets/js/app.js` serta versi modul utama di `index.html`. Harga semua tema berasal dari `STUDIO_PACKAGES` dengan ID `paket-undangan`.
   - Untuk mengganti foto portofolio, simpan file foto `.jpg`/`.webp` baru di `assets/images/` dan sesuaikan nama filenya di `PORTFOLIO_ITEMS`.
 
 ---

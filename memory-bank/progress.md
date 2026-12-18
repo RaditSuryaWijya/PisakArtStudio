@@ -8,12 +8,18 @@
 | `7207644` | Penambahan Undangan Digital beserta filter dan aset WebP. Pembaruan daftar layanan tambahan. |
 | `13cedd3` | Pertukaran warna `--bg-canvas` dan `--bg-alt` serta perubahan konfigurasi nomor WhatsApp. |
 
-## Perubahan setelah `13cedd3`
+## Pemesanan undangan setelah `3720bff`
+
+- Tujuh paket tersedia, termasuk Undangan Digital seharga Rp130.000. Formulir khusus dan ringkasan terhubung ke portofolio dan kartu paket.
+- Di Chrome lokal pada lebar 320, 390, dan 1366 piksel, 47 pilihan cocok dengan kategori dan nama dari katalog. Harga tetap sama saat tema berubah. Uji perpindahan paket, tanggal lampau, lokasi kosong, serta draf WhatsApp, email, dan salin teks lulus. Pengujian memakai simulasi tujuan tanpa mengirim pesan.
+- Daftar tema bersifat lokal. Periksa kembali jika katalog berubah. Publikasi versi ini belum diverifikasi.
+
+## Perubahan pada `3720bff`
 
 - Deskripsi Tema Elegan 01 dan tautan katalog tersedia di portofolio. Navigasi, konten layanan, metadata, manifest, dan README telah diselaraskan. Tersisa lima FAQ.
 - Versi URL aset diperbarui untuk CSS, modul aplikasi, dan modul data. Belum ada verifikasi produksi untuk perubahan ini.
 
-- Uji Chrome lokal pada lebar 390 dan 1350 piksel lulus untuk kedua tautan katalog, perpindahan foto dan undangan, pilihan paket pernikahan, dua kartu layanan, dan lima FAQ. URL katalog mengembalikan HTTP 200.
+- Uji Chrome lokal pada lebar 390 dan 1350 piksel lulus untuk tautan katalog pada kartu dan dialog, perpindahan foto dan undangan, pilihan paket pernikahan, dua kartu layanan, dan lima FAQ. URL katalog mengembalikan HTTP 200.
 
 ## Hasil pemeriksaan 19 Desember 2026
 
