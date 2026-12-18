@@ -1,5 +1,6 @@
 # Exclude documentation and project config from public static assets
 README.md
+memory-bank/
 .git
 .gitignore
 wrangler.jsonc

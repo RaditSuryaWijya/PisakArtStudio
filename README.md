@@ -12,7 +12,8 @@ Website resmi **Pisak Art Studio** (Kelurahan Kuang, Kec. Taliwang, Kab. Sumbawa
 ## Fitur Khusus Bisnis Studio Foto
 
 1. **Galeri Lookbook Terkurasi & Darkroom EXIF Lightbox**
-   - Filter kategori instan (*Portrait & Wisuda*, *Keluarga & Maternity*, *Wedding & Adat*, *Prewedding Outdoor*, *Produk & Komersial*).
+   - Filter kategori instan (*Portrait & Wisuda*, *Keluarga & Maternity*, *Wedding & Adat*, *Prewedding Outdoor*, *Produk & Komersial*, *Undangan Digital*).
+   - Kartu dan detail Undangan Digital membuka [katalog tema undangan](https://kirimundangan.net/katalog/) di tab baru.
    - Tampilan penuh (*Lightbox*) yang memuat spesifikasi lensa/EXIF, skema *lighting* studio, jenis *backdrop*, serta tombol **"Booking Konsep Seperti Ini"** yang langsung terhubung ke kalkulator sesi.
 2. **Simulasi Konsep Latar (*Backdrop*) & Harmoni Warna Busana**
    - Memudahkan klien mengecek karakter *backdrop* studio beserta palet warna baju (*wardrobe swatches*) yang direkomendasikan sebelum datang memotret.
@@ -22,7 +23,7 @@ Website resmi **Pisak Art Studio** (Kelurahan Kuang, Kec. Taliwang, Kab. Sumbawa
 4. **Visualisasi Skala Ukuran Cetak & Bingkai (`4R` hingga `24R`)**
    - Perbandingan ukuran sentimeter proporsional (`2px = 1cm`) di atas ilustrasi sofa ruang tamu lebar `180 cm` dengan mode *Portrait* & *Landscape*.
 5. **Ekosistem Layanan Kreatif, FAQ Studio & Peta Lokasi Presisi**
-   - Informasi sewa kamera/multimedia, percetakan kreatif, produksi dokumenter, serta sematan peta Google Maps tepat pada koordinat `-8.7450959, 116.8479508`.
+   - Informasi percetakan kreatif, produksi dokumenter, serta sematan peta Google Maps tepat pada koordinat `-8.7450959, 116.8479508`.
 6. **Shortlink Native Cloudflare Pages (`_redirects`)**
    - `/wa` atau `/whatsapp` → langsung mengarah ke WhatsApp Pisak Art Studio
    - `/maps` → langsung membuka titik Google Maps Pisak Art Studio

@@ -696,6 +696,10 @@ em {
   border-color: var(--accent-border);
 }
 
+.portfolio-card > .btn {
+  margin-top: 0.75rem;
+}
+
 .portfolio-card-btn {
   all: unset;
   display: flex;
@@ -1933,7 +1937,7 @@ em {
 }
 
 /* ==========================================================================
-   SECTION 5: WORKFLOW + CAMERA RENTAL & PRODUCTION ECOSYSTEM
+   SECTION 5: WORKFLOW + PRINT & VIDEO PRODUCTION
    ========================================================================== */
 
 .workflow-steps {
@@ -2374,6 +2378,12 @@ em {
   margin: 0;
   font-size: 0.88rem;
   color: var(--ink-on-dark-muted);
+}
+
+#lb-catalog:not([hidden]) ~ #lb-book-concept {
+  background: transparent;
+  border-color: var(--border-dark);
+  color: var(--ink-on-dark);
 }
 
 .lb-specs {

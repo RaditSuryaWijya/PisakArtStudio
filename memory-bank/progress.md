@@ -1,0 +1,29 @@
+# Progres proyek
+
+## Riwayat penting
+
+| Revisi | Perubahan |
+| --- | --- |
+| `256ad27` | Katalog empat tingkat paket pernikahan dan jadwal empat acara adat Sumbawa. |
+| `7207644` | Penambahan Undangan Digital beserta filter dan aset WebP. Pembaruan daftar layanan tambahan. |
+| `13cedd3` | Pertukaran warna `--bg-canvas` dan `--bg-alt` serta perubahan konfigurasi nomor WhatsApp. |
+
+## Perubahan setelah `13cedd3`
+
+- Deskripsi Tema Elegan 01 dan tautan katalog tersedia di portofolio. Navigasi, konten layanan, metadata, manifest, dan README telah diselaraskan. Tersisa lima FAQ.
+- Versi URL aset diperbarui untuk CSS, modul aplikasi, dan modul data. Belum ada verifikasi produksi untuk perubahan ini.
+
+- Uji Chrome lokal pada lebar 390 dan 1350 piksel lulus untuk kedua tautan katalog, perpindahan foto dan undangan, pilihan paket pernikahan, dua kartu layanan, dan lima FAQ. URL katalog mengembalikan HTTP 200.
+
+## Hasil pemeriksaan 19 Desember 2026
+
+- Data pada `13cedd3` berisi tujuh karya, enam kategori ditambah filter semua karya, empat latar, enam paket, empat tingkat pernikahan, lima layanan tambahan kalkulator, enam ukuran cetak, dua kartu layanan kreatif, dan enam FAQ.
+- Ketujuh referensi paket portofolio cocok dengan ID paket. Pengujian Chrome untuk perubahan portofolio mencakup filter undangan, pemuatan gambar 1080 x 1080, serta perpindahan dari detail undangan ke foto dengan EXIF.
+- Pemeriksaan produksi dari lingkungan pengembangan menemukan tujuh kartu karya dan dua kartu layanan. Pada pemeriksaan berkas berikutnya, HTML, CSS, kedua modul JavaScript, dan WebP sesuai dengan `13cedd3`. Perbedaan tampilan di perangkat pengguna masih terbuka.
+- Enam berkas inti Memory Bank dibuat. Pengecualian aset dokumentasi ditambahkan ke `.assetsignore`. Penerapannya di Worker belum diuji setelah publikasi.
+
+## Pengujian berikutnya
+
+- Lanjutkan [diagnosis tampilan dan pemeriksaan kontak](activeContext.md). Belum ada konfirmasi bahwa tujuan WhatsApp langsung benar.
+- Saat alur reservasi berubah, uji batas jumlah peserta, tambahan latar 25 menit, perpindahan paket biasa ke pernikahan, dan isi ringkasan keempat acara. Periksa draf tanpa mengirim pesan.
+- Setelah publikasi, cocokkan layanan dan tautan katalog di situs dengan [konteks produk](productContext.md).

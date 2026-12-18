@@ -15,7 +15,7 @@ import {
   PRINT_SIZES,
   STUDIO_SERVICES_EXTRA,
   STUDIO_FAQS
-} from "./studio-data.js";
+} from "./studio-data.js?v=20261219-1";
 
 const idrFormatter = new Intl.NumberFormat("id-ID", {
   style: "currency",
@@ -154,6 +154,10 @@ function renderPortfolioGrid() {
               <span class="portfolio-exif">${item.theme ?? item.exif}</span>
             </div>
           </button>
+          ${item.catalogUrl ? `
+            <a class="btn btn-outline btn-sm" href="${item.catalogUrl}" target="_blank" rel="noopener noreferrer">
+              Lihat Katalog Undangan
+            </a>` : ""}
         </article>
       `;
     })
@@ -183,6 +187,14 @@ function updateLightboxView() {
   document.getElementById("lb-category").textContent = item.categoryLabel;
   document.getElementById("lb-title").textContent = item.title;
   document.getElementById("lb-story").textContent = item.story;
+  const catalogLink = document.getElementById("lb-catalog");
+  catalogLink.hidden = !item.catalogUrl;
+  document.getElementById("lb-book-concept").textContent = item.catalogUrl
+    ? "Lihat Paket Pernikahan"
+    : "Booking Konsep Seperti Ini";
+  if (item.catalogUrl) catalogLink.href = item.catalogUrl;
+  else catalogLink.removeAttribute("href");
+
   document.querySelector(".lb-specs").hidden = !item.exif;
   if (!item.exif) return;
 
@@ -1085,7 +1097,7 @@ function initPrintControls() {
 }
 
 /* ==========================================================================
-   6. LAYANAN SEWA ALAT, PRODUKSI & FAQ STUDIO
+   6. LAYANAN CETAK, PRODUKSI & FAQ STUDIO
    ========================================================================== */
 function renderExtraServicesAndFaq() {
   const extraGrid = document.getElementById("extra-services-grid");

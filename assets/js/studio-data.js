@@ -1,7 +1,7 @@
 /**
  * PISAK ART STUDIO — Pusat Data & Konfigurasi Bisnis
  * Edit file ini untuk memperbarui kontak, harga paket, portofolio, backdrop,
- * ukuran cetak, sewa alat, dan FAQ tanpa perlu mengubah kode HTML/CSS.
+ * ukuran cetak, layanan kreatif, dan FAQ tanpa perlu mengubah kode HTML/CSS.
  */
 
 export const STUDIO_CONFIG = {
@@ -161,7 +161,8 @@ export const PORTFOLIO_ITEMS = [
     image: "assets/images/portfolio-undangan.webp",
     theme: "Tema Elegan 01",
     packageRef: "paket-wedding",
-    story: "Contoh undangan pernikahan digital dengan Tema Elegan 01 dari KirimUndangan.net."
+    catalogUrl: "https://kirimundangan.net/katalog/",
+    story: "Tema Elegan 01 memadukan potret kedua mempelai dengan nuansa krem dan aksen emas. Tamu dapat melihat jadwal akad dan resepsi serta membuka peta lokasi langsung dari undangan. Jelajahi katalog untuk menemukan tema lain yang sesuai dengan konsep pernikahan Anda."
   }
 ];
 
@@ -602,11 +603,6 @@ export const STUDIO_FAQS = [
     question: "Berapa lama hasil file foto dan cetakan bingkai selesai?",
     answer:
       "Seluruh file asli (softcopy pilihan/all files sesuai paket) kami unggah ke Google Drive dalam 1×24 jam setelah sesi. Untuk foto hasil retouching detail membutuhkan 2–4 hari kerja, sedangkan cetakan beserta bingkai siap diambil di studio dalam 3–5 hari kerja (tersedia opsi Express 24 jam)."
-  },
-  {
-    question: "Bagaimana syarat menyewa kamera atau alat multimedia di Pisak Art Studio?",
-    answer:
-      "Penyewaan kamera dan peralatan terbuka untuk pelajar, mahasiswa, instansi, maupun kreator di Sumbawa Barat dengan meninggalkan identitas asli yang masih berlaku (KTP/SIM/Kartu Pelajar) serta konfirmasi ketersediaan unit melalui WhatsApp terlebih dahulu."
   },
   {
     question: "Apakah melayani pemotretan panggilan ke rumah atau lokasi outdoor di luar Taliwang?",
