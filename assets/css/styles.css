@@ -1475,7 +1475,11 @@ em {
   color: var(--accent);
 }
 
-.invitation-fields a {
+#invitation-catalog {
+  cursor: pointer;
+  padding: 0.25rem 0;
+  border: none;
+  background: transparent;
   align-self: flex-start;
   font-size: 0.85rem;
   color: var(--accent);
@@ -2489,10 +2493,39 @@ html:has(.lightbox[open]) {
   color: var(--ink-on-dark-muted);
 }
 
-#lb-catalog:not([hidden]) ~ #lb-book-concept {
-  background: transparent;
-  border-color: var(--border-dark);
+#lb-event {
+  max-width: 44%;
+  min-height: 40px;
+  padding: 0 0.5rem;
+  background: var(--bg-darkroom-elevated);
   color: var(--ink-on-dark);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+}
+
+#lb-selection {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-on-dark);
+}
+
+a.album-thumb {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  text-align: center;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+a.album-thumb > img {
+  object-fit: contain;
+}
+
+a.album-thumb[aria-current="true"] {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .lb-specs {

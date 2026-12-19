@@ -17,7 +17,8 @@ import {
   PRINT_SIZES,
   STUDIO_SERVICES_EXTRA,
   STUDIO_FAQS
-} from "./studio-data.js?v=20261219-3";
+} from "./studio-data.js?v=20261219-7";
+import { fetchInvitationThemes } from "./invitation-catalog.js?v=20261219-7";
 
 const idrFormatter = new Intl.NumberFormat("id-ID", {
   style: "currency",
@@ -164,16 +165,94 @@ function renderPortfolioGrid() {
           </span>
         </button>
         ${item.catalogUrl ? `
-          <a class="btn btn-outline btn-sm" href="${item.catalogUrl}" target="_blank" rel="noopener noreferrer">
+          <button type="button" class="btn btn-outline btn-sm" data-index="${index}" aria-haspopup="dialog">
             Lihat Katalog Undangan
-          </a>` : ""}
+          </button>` : ""}
       </article>
     `;
   }).join("");
 
-  grid.querySelectorAll(".portfolio-card-btn").forEach((button) => {
+  grid.querySelectorAll("button[data-index]").forEach((button) => {
     button.addEventListener("click", () => openLightbox(state.filteredPortfolio[button.dataset.index]));
   });
+}
+
+let invitationThemes = INVITATION_THEMES;
+let catalogRequest;
+
+function refreshInvitationThemes() {
+  if (catalogRequest) return;
+  catalogRequest = fetchInvitationThemes(INVITATION_CATALOG_URL).then((themes) => {
+    if (JSON.stringify(themes) === JSON.stringify(invitationThemes)) return;
+    invitationThemes = themes;
+    populateInvitationSelect();
+    if (state.selectedPackageId === "paket-undangan") recalculateSession();
+
+    const dialog = document.getElementById("portfolio-lightbox");
+    if (dialog.open && state.album.item.catalogUrl) renderInvitationCatalog();
+  }).catch((error) => {
+    // Daftar cadangan sudah ditampilkan. Coba lagi saat katalog dibuka kembali.
+    console.warn("Menggunakan daftar undangan cadangan.", error);
+    catalogRequest = null;
+  });
+}
+
+function populateInvitationSelect() {
+  const select = document.getElementById("invitation-theme");
+  const selected = select.value;
+  select.replaceChildren(new Option("Pilih tema sesuai jenis acara", ""));
+  for (const [event, themes] of Object.entries(invitationThemes)) {
+    const group = document.createElement("optgroup");
+    group.label = event;
+    for (const { name } of themes) group.append(new Option(name, name));
+    select.append(group);
+  }
+  select.value = selected;
+  if (select.selectedIndex < 0) select.selectedIndex = 0;
+}
+
+function markInvitationTheme() {
+  const name = document.getElementById("invitation-theme").value;
+  document.querySelectorAll("#lb-thumbnails a").forEach((link) => {
+    link.setAttribute("aria-current", String(link.dataset.theme === name));
+  });
+  document.getElementById("lb-selection").textContent = name
+    ? `Tema pilihan Anda: ${name}. Anda dapat memesan tema ini atau memilih tema lain.`
+    : "Pilih gambar untuk melihat contoh di tab baru. Tema yang Anda buka akan dipilih di formulir pemesanan.";
+}
+
+function renderInvitationCatalog(reset = false) {
+  const grid = document.getElementById("lb-thumbnails");
+  const filter = document.getElementById("lb-event");
+  const previous = reset ? "" : filter.value;
+  const focused = grid.contains(document.activeElement) && document.activeElement.dataset.theme;
+  filter.replaceChildren(new Option("Semua acara", ""));
+  for (const event of Object.keys(invitationThemes)) filter.add(new Option(event, event));
+  filter.value = Object.hasOwn(invitationThemes, previous) ? previous : "";
+
+  const themes = invitationThemes[filter.value] ?? Object.values(invitationThemes).flat();
+  const links = themes.map(({ name, image, url }) => {
+    const link = document.createElement("a");
+    link.className = "album-thumb";
+    link.href = new URL(url, INVITATION_CATALOG_URL).href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.dataset.theme = name;
+    link.setAttribute("aria-label", `Buka ${name} di tab baru`);
+    const thumb = new Image();
+    thumb.alt = name;
+    thumb.loading = "lazy";
+    thumb.referrerPolicy = "no-referrer";
+    thumb.addEventListener("error", () => { link.textContent = name; });
+    thumb.src = new URL(image, INVITATION_CATALOG_URL).href;
+    link.append(thumb);
+    return link;
+  });
+  grid.replaceChildren(...links);
+  grid.scrollTop = 0;
+  document.getElementById("lb-counter").textContent = `${themes.length} tema`;
+  markInvitationTheme();
+  if (focused) (links.find(link => link.dataset.theme === focused) || filter).focus();
 }
 
 function showThumbnails() {
@@ -183,8 +262,10 @@ function showThumbnails() {
   document.getElementById("lb-detail").scrollTop = 0;
   document.querySelector(".lb-specs").hidden = !item.exif;
   document.getElementById("lb-back").hidden = true;
-  document.getElementById("lb-counter").textContent = photos.some(photo => photo.crop)
-    ? "Foto & detail" : `${photos.length} foto`;
+  if (!item.catalogUrl) {
+    document.getElementById("lb-counter").textContent = photos.some(photo => photo.crop)
+      ? "Foto & detail" : `${photos.length} foto`;
+  }
   grid.hidden = false;
   grid.setAttribute("aria-label", item.title);
   grid.children[state.photoIndex]?.focus();
@@ -195,11 +276,10 @@ function showPhoto(index) {
   const photo = photos[index];
   state.photoIndex = index;
   document.getElementById("lb-thumbnails").hidden = true;
-  document.getElementById("lb-back").hidden = Boolean(item.catalogUrl);
+  document.getElementById("lb-back").hidden = false;
   document.getElementById("lb-viewer").hidden = false;
   document.getElementById("lb-detail").scrollTop = 0;
-  document.getElementById("lb-counter").textContent = item.catalogUrl
-    ? "Undangan Digital" : `${index + 1} / ${photos.length}`;
+  document.getElementById("lb-counter").textContent = `${index + 1} / ${photos.length}`;
   document.getElementById("lb-prev").hidden = photos.length < 2;
   document.getElementById("lb-next").hidden = photos.length < 2;
 
@@ -225,8 +305,11 @@ function openLightbox(item) {
   state.album = { item, photos };
   state.photoIndex = 0;
   dialog.setAttribute("aria-label", item.title);
+  document.getElementById("lb-event").hidden = !item.catalogUrl;
+  document.getElementById("lb-selection").hidden = !item.catalogUrl;
   if (item.catalogUrl) {
-    showPhoto(0);
+    renderInvitationCatalog(true);
+    refreshInvitationThemes();
   } else {
     grid.innerHTML = photos.map((photo, index) => `
       <button class="album-thumb" type="button" data-photo="${index}"
@@ -234,20 +317,16 @@ function openLightbox(item) {
         ${previewImage(photo)}
       </button>
     `).join("");
-    showThumbnails();
-    grid.scrollTop = 0;
   }
+  showThumbnails();
+  grid.scrollTop = 0;
 
   document.getElementById("lb-category").textContent = item.categoryLabel;
   document.getElementById("lb-title").textContent = item.title;
   document.getElementById("lb-story").textContent = item.story;
-  const catalogLink = document.getElementById("lb-catalog");
-  catalogLink.hidden = !item.catalogUrl;
   document.getElementById("lb-book-concept").textContent = item.catalogUrl
     ? "Pesan Undangan Digital"
     : "Booking Konsep Seperti Ini";
-  if (item.catalogUrl) catalogLink.href = item.catalogUrl;
-  else catalogLink.removeAttribute("href");
 
   if (item.exif) {
     document.getElementById("lb-exif").textContent = item.exif;
@@ -255,7 +334,8 @@ function openLightbox(item) {
     document.getElementById("lb-backdrop").textContent = `${item.backdrop} (${item.location})`;
   }
   dialog.showModal();
-  if (!item.catalogUrl) grid.firstElementChild.focus();
+  if (item.catalogUrl) document.getElementById("lb-event").focus();
+  else grid.firstElementChild.focus();
 }
 
 function initLightboxControls() {
@@ -270,8 +350,16 @@ function initLightboxControls() {
     showPhoto((state.photoIndex + delta + len) % len);
   };
 
+  document.getElementById("lb-event").addEventListener("change", () => renderInvitationCatalog());
   grid.addEventListener("click", (event) => {
-    const button = event.target.closest(".album-thumb");
+    const link = event.target.closest("a[data-theme]");
+    if (link) {
+      document.getElementById("invitation-theme").value = link.dataset.theme;
+      if (state.selectedPackageId === "paket-undangan") recalculateSession();
+      markInvitationTheme();
+      return;
+    }
+    const button = event.target.closest("button[data-photo]");
     if (!button) return;
     showPhoto(Number(button.dataset.photo));
     back.focus();
@@ -555,6 +643,7 @@ function selectPackageInCalculator(pkgId, optionalNote = "") {
 function syncCalculatorModeUI() {
   const isWedding = state.selectedPackageId === "paket-wedding";
   const isInvitation = state.selectedPackageId === "paket-undangan";
+  if (isInvitation) refreshInvitationThemes();
   const invitationFields = document.getElementById("invitation-fields");
   invitationFields.hidden = !isInvitation;
   invitationFields.disabled = !isInvitation;
@@ -665,14 +754,10 @@ function renderWeddingEventsInputs(minDateIso) {
 }
 
 function initInvitationForm() {
-  const select = document.getElementById("invitation-theme");
-  for (const [event, themes] of Object.entries(INVITATION_THEMES)) {
-    const group = document.createElement("optgroup");
-    group.label = event;
-    for (const theme of themes) group.append(new Option(theme, theme));
-    select.append(group);
-  }
-  document.getElementById("invitation-catalog").href = INVITATION_CATALOG_URL;
+  populateInvitationSelect();
+  document.getElementById("invitation-catalog").addEventListener("click", () => {
+    openLightbox(PORTFOLIO_ITEMS.find(item => item.catalogUrl));
+  });
   document.getElementById("invitation-date").min = new Intl.DateTimeFormat("sv-SE", {
     timeZone: "Asia/Makassar"
   }).format(new Date());

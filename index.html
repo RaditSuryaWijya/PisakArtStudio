@@ -34,7 +34,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261219-6" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261219-7" />
 
   <!-- Structured Data: PhotographyBusiness / LocalBusiness -->
   <script type="application/ld+json">
@@ -378,7 +378,7 @@
                   <select id="invitation-theme" name="invitationTheme" class="form-select" required>
                     <option value="">Pilih tema sesuai jenis acara</option>
                   </select>
-                  <a id="invitation-catalog" target="_blank" rel="noopener noreferrer">Lihat katalog tema di tab baru</a>
+                  <button type="button" id="invitation-catalog" aria-haspopup="dialog">Lihat katalog tema</button>
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="invitation-names">Nama yang Dicantumkan di Undangan</label>
@@ -862,6 +862,7 @@
           </svg>
           Galeri
         </button>
+        <select id="lb-event" aria-label="Filter jenis acara" hidden></select>
         <span class="mono-tag" id="lb-counter" aria-live="polite"></span>
         <button type="button" class="lightbox-close" id="lb-close" aria-label="Tutup detail karya">
           <span>Tutup</span>
@@ -887,7 +888,7 @@
           <h3 class="lb-title" id="lb-title">Judul Karya</h3>
           <p class="lb-story" id="lb-story"></p>
 
-          <a id="lb-catalog" class="btn btn-primary btn-block" target="_blank" rel="noopener noreferrer" hidden>Lihat Katalog Undangan</a>
+          <p id="lb-selection" aria-live="polite" hidden></p>
 
           <dl class="lb-specs">
             <div>
@@ -913,6 +914,6 @@
   <!-- Toast Feedback Banner -->
   <div class="toast" id="studio-toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="assets/js/app.js?v=20261219-4"></script>
+  <script type="module" src="assets/js/app.js?v=20261219-7"></script>
 </body>
 </html>

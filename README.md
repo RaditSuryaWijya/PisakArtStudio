@@ -14,7 +14,7 @@ Website resmi **Pisak Art Studio** (Kelurahan Kuang, Kec. Taliwang, Kab. Sumbawa
 1. **Galeri Lookbook Terkurasi & Darkroom EXIF Lightbox**
    - Filter kategori instan (*Portrait & Wisuda*, *Keluarga & Maternity*, *Wedding & Adat*, *Prewedding Outdoor*, *Produk & Komersial*, *Undangan Digital*).
    - Setiap tema foto memiliki sampul kolase dengan dua bidang di kiri dan satu bidang tinggi di kanan. Kolase membuka satu modal berisi thumbnail tanpa judul, informasi pemotretan, dan tombol pemesanan. Memilih thumbnail memperbesar foto di area galeri pada modal yang sama. Tombol Galeri atau Esc mengembalikan pilihan ke thumbnail terakhir.
-   - Kartu dan detail Undangan Digital membuka [katalog tema undangan](https://kirimundangan.net/katalog/) di tab baru.
+   - Kartu Undangan Digital dan tombol katalog di formulir membuka galeri tema dengan filter jenis acara. Pilih gambar untuk membuka contoh di tab baru dan memakai tema tersebut di formulir.
    - Tombol pemesanan Undangan Digital memilih paket mandiri Rp130.000 per undangan. Formulir menampilkan tema berdasarkan jenis acara, nama pada undangan, jadwal WITA, tempat, dan catatan.
    - Tampilan penuh (*Lightbox*) yang memuat spesifikasi lensa/EXIF, skema *lighting* studio, jenis *backdrop*, serta tombol **"Booking Konsep Seperti Ini"** yang langsung terhubung ke kalkulator sesi.
 2. **Simulasi Konsep Latar (*Backdrop*) & Harmoni Warna Busana**
@@ -39,10 +39,19 @@ Website resmi **Pisak Art Studio** (Kelurahan Kuang, Kec. Taliwang, Kab. Sumbawa
 Seluruh data bisnis terpusat di satu file yang mudah diedit:
 - **`assets/js/studio-data.js`**
   - Untuk mengaktifkan pengisian teks pesan otomatis lewat `wa.me`, cukup isi nomor WhatsApp berawalan `62` pada `STUDIO_CONFIG.contact.whatsappPhone` (misal: `"6281234567890"`).
-  - Daftar tema di `INVITATION_THEMES` adalah salinan lokal [katalog](https://kirimundangan.net/katalog/). Saat katalog berubah, sesuaikan nama tema per kategori dan perbarui versi impor di `assets/js/app.js` serta versi modul utama di `index.html`. Harga semua tema berasal dari `STUDIO_PACKAGES` dengan ID `paket-undangan`.
+  - Harga undangan berasal dari `STUDIO_PACKAGES` dengan ID `paket-undangan`. Semua tema memakai harga yang sama.
   - Untuk mengganti foto portofolio, simpan file foto `.jpg`/`.webp` baru di `assets/images/` dan sesuaikan nama filenya di `PORTFOLIO_ITEMS`.
 
 ---
+
+## Katalog Undangan Digital
+
+Saat pengunjung membuka katalog atau memilih paket undangan, aplikasi menampilkan daftar cadangan dari `INVITATION_THEMES` lalu meminta data [katalog](https://kirimundangan.net/katalog/) melalui API WordPress. Alamat situs dan slug halaman berasal dari `INVITATION_CATALOG_URL`. Permintaan yang berhasil dipakai kembali selama halaman terbuka. Muat ulang halaman untuk memeriksa pembaruan.
+
+- `assets/js/invitation-catalog.js` membaca kategori, nama, gambar dan tujuan tombol Lihat Tema dari setiap kartu. Periksa pemetaan Floral 02 dan Tema Aqiqah 3 bila tautan sumber berubah.
+- Perbarui cadangan di `assets/js/studio-data.js` berkala agar tetap berguna ketika API gagal. Setiap entri memuat `name`, `image` dan `url`. Kedua jalur dihitung dari domain katalog.
+- Gambar dan halaman contoh tetap dihosting oleh penyedia. Jika gambar gagal dimuat, nama tema menggantikan gambar sebagai tautan.
+- Saat menerbitkan perubahan modul, perbarui versi URL impor di `app.js` dan URL skrip di `index.html`.
 
 ## Menambahkan foto ke galeri
 

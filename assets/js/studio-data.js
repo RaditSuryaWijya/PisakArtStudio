@@ -48,25 +48,62 @@ export const STUDIO_CONFIG = {
 
 export const INVITATION_CATALOG_URL = "https://kirimundangan.net/katalog/";
 
-// Daftar tema dari katalog per 19 Desember 2026, dikelompokkan menurut jenis acara.
+// Cadangan saat API katalog tidak tersedia. Jalur relatif terhadap situs katalog.
 export const INVITATION_THEMES = {
   "Pernikahan": [
-    "Adat Batak", "Adat Jawa 01", "Adat Jawa 02", "Adat Lampung", "Adat Minang",
-    "Adat Sunda", "Art 01", "Art 02", "Art 03", "Art 04",
-    "Art 05", "Elegan 01", "Elegan 02", "Elegan 03", "Elegan 04",
-    "Elegan 05", "Elegan 06", "Elegan 07", "Floral 01", "Floral 02",
-    "Floral 03", "Floral 04", "Floral 05", "Floral 06", "Floral 07",
-    "Premium 01", "Premium 02", "Premium 03", "Premium 04", "Premium 05",
-    "Premium 06", "Premium 07"
+    { name: "Adat Batak", image: "/wp-content/uploads/2025/12/TEMA-ADAT-BATAK.webp", url: "/tema/adat-batak/" },
+    { name: "Adat Jawa 01", image: "/wp-content/uploads/2025/05/TEMA-ADAJ-JAWA-01.webp", url: "/tema/adat-jawa-01/" },
+    { name: "Adat Jawa 02", image: "/wp-content/uploads/2025/05/TEMA-ADAT-JAWA-02.webp", url: "/tema/adat-jawa-02/" },
+    { name: "Adat Lampung", image: "/wp-content/uploads/2025/12/TEMA-ADAT-LAMPUNG-2.webp", url: "/tema/adat-lampung/" },
+    { name: "Adat Minang", image: "/wp-content/uploads/2025/12/TEMA-ADAT-MINANG-2.webp", url: "/tema/adat-minang/" },
+    { name: "Adat Sunda", image: "/wp-content/uploads/2025/12/TEMA-ADAT-SUNDA.webp", url: "/tema/adat-sunda/" },
+    { name: "Art 01", image: "/wp-content/uploads/2025/03/TEMA-ART-01.webp", url: "/theme/art-01/" },
+    { name: "Art 02", image: "/wp-content/uploads/2025/03/TEMA-ART-02.webp", url: "/theme/art-02/" },
+    { name: "Art 03", image: "/wp-content/uploads/2025/03/TEMA-ART-03.webp", url: "/theme/art-03/" },
+    { name: "Art 04", image: "/wp-content/uploads/2025/03/TEMA-ART-04.webp", url: "/theme/art-04/" },
+    { name: "Art 05", image: "/wp-content/uploads/2025/03/TEMA-ART-05.webp", url: "/theme/art-05/" },
+    { name: "Elegan 01", image: "/wp-content/uploads/2025/03/TEMA-ELEGAN-01-1.webp", url: "/theme/elegan-01/" },
+    { name: "Elegan 02", image: "/wp-content/uploads/2025/03/TEMA-ELEGAN-02.webp", url: "/theme/elegan-02/" },
+    { name: "Elegan 03", image: "/wp-content/uploads/2025/03/TEMA-ELEGAN-03.webp", url: "/theme/elegan-03/" },
+    { name: "Elegan 04", image: "/wp-content/uploads/2025/03/TEMA-ELEGAN-04.webp", url: "/theme/elegan-04/" },
+    { name: "Elegan 05", image: "/wp-content/uploads/2025/03/TEMA-ELEGAN-05.webp", url: "/theme/elegan-05/" },
+    { name: "Elegan 06", image: "/wp-content/uploads/2025/03/TEMA-ELEGAN-06.webp", url: "/theme/elegan-06/" },
+    { name: "Elegan 07", image: "/wp-content/uploads/2025/03/TEMA-ELEGAN-07.webp", url: "/theme/elegan-07/" },
+    { name: "Floral 01", image: "/wp-content/uploads/2025/03/TEMA-FLORAL-01.webp", url: "/theme/floral-01/" },
+    { name: "Floral 02", image: "/wp-content/uploads/2025/03/TEMA-FLORAL-02.webp", url: "/theme/floral-02/" },
+    { name: "Floral 03", image: "/wp-content/uploads/2025/03/TEMA-FLORAL-03.webp", url: "/theme/floral-03/" },
+    { name: "Floral 04", image: "/wp-content/uploads/2025/03/TEMA-FLORAL-04.webp", url: "/theme/floral-04/" },
+    { name: "Floral 05", image: "/wp-content/uploads/2025/03/TEMA-FLORAL-05.webp", url: "/theme/floral-05/" },
+    { name: "Floral 06", image: "/wp-content/uploads/2025/03/TEMA-FLORAL-06.webp", url: "/theme/floral-06/" },
+    { name: "Floral 07", image: "/wp-content/uploads/2025/03/TEMA-FLORAL-07.webp", url: "/theme/floral-07/" },
+    { name: "Premium 01", image: "/wp-content/uploads/2025/03/TEMA-PREMIUM-01.webp", url: "/theme/premium-01/" },
+    { name: "Premium 02", image: "/wp-content/uploads/2025/03/TEMA-PREMIUM-02.webp", url: "/theme/premium-02/" },
+    { name: "Premium 03", image: "/wp-content/uploads/2025/03/TEMA-PREMIUM-03.webp", url: "/theme/premium-03/" },
+    { name: "Premium 04", image: "/wp-content/uploads/2025/03/TEMA-PREMIUM-04.webp", url: "/theme/premium-04/" },
+    { name: "Premium 05", image: "/wp-content/uploads/2025/03/TEMA-PREMIUM-05.webp", url: "/theme/premium-05/" },
+    { name: "Premium 06", image: "/wp-content/uploads/2025/03/TEMA-PREMIUM-06.webp", url: "/theme/premium-06/" },
+    { name: "Premium 07", image: "/wp-content/uploads/2025/03/TEMA-PREMIUM-07.webp", url: "/theme/premium-07/" }
   ],
   "Khitan": [
-    "Khitan 1", "Khitan 2", "Khitan 3", "Khitan 4", "Khitan 5"
+    { name: "Khitan 1", image: "/wp-content/uploads/2025/03/KHITAN-01.webp", url: "/tema/khitan-01/" },
+    { name: "Khitan 2", image: "/wp-content/uploads/2025/03/KHITAN-02.webp", url: "/tema/khitan-02/" },
+    { name: "Khitan 3", image: "/wp-content/uploads/2025/03/KHITAN-03.webp", url: "/tema/khitan-03/" },
+    { name: "Khitan 4", image: "/wp-content/uploads/2025/03/KHITAN-04.webp", url: "/tema/khitan-04/" },
+    { name: "Khitan 5", image: "/wp-content/uploads/2025/03/KHITAN-05.webp", url: "/tema/khitan-05/" }
   ],
   "Aqiqah": [
-    "Tema Aqiqah 1", "Tema Aqiqah 2", "Tema Aqiqah 3", "Tema Aqiqah 4", "Tema Aqiqah 5"
+    { name: "Tema Aqiqah 1", image: "/wp-content/uploads/2025/03/AQIQAH-01.webp", url: "/tema/aqiqah-01/" },
+    { name: "Tema Aqiqah 2", image: "/wp-content/uploads/2025/03/AQIQAH-02.webp", url: "/tema/aqiqah-02/" },
+    { name: "Tema Aqiqah 3", image: "/wp-content/uploads/2025/03/AQIQAH-03.webp", url: "/tema/aqiqah-03/" },
+    { name: "Tema Aqiqah 4", image: "/wp-content/uploads/2025/03/AQIQAH-04.webp", url: "/tema/aqiqah-04/" },
+    { name: "Tema Aqiqah 5", image: "/wp-content/uploads/2025/03/AQIQAH-05.webp", url: "/tema/aqiqah-05/" }
   ],
   "Ulang Tahun": [
-    "Ulang Tahun 1", "Ulang Tahun 2", "Ulang Tahun 3", "Ulang Tahun 4", "Ulang Tahun 5"
+    { name: "Ulang Tahun 1", image: "/wp-content/uploads/2025/04/BIRTHDAY-01.webp", url: "/tema/ulang-tahun-1/" },
+    { name: "Ulang Tahun 2", image: "/wp-content/uploads/2025/04/BIRTHDAY-02.webp", url: "/tema/ulang-tahun-2/" },
+    { name: "Ulang Tahun 3", image: "/wp-content/uploads/2025/04/BIRTHDAY-03.webp", url: "/tema/ulang-tahun-3/" },
+    { name: "Ulang Tahun 4", image: "/wp-content/uploads/2025/04/BIRTHDAY-04.webp", url: "/tema/ulang-tahun-4/" },
+    { name: "Ulang Tahun 5", image: "/wp-content/uploads/2025/04/BIRTHDAY-05.webp", url: "/tema/ulang-tahun-5/" }
   ]
 };
 

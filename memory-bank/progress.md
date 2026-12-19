@@ -8,6 +8,11 @@
 | `7207644` | Penambahan Undangan Digital beserta filter dan aset WebP. Pembaruan daftar layanan tambahan. |
 | `13cedd3` | Pertukaran warna `--bg-canvas` dan `--bg-alt` serta perubahan konfigurasi nomor WhatsApp. |
 
+## Katalog undangan setelah `4878668`
+
+- Chrome lokal memuat 47 thumbnail dari penyedia. Seluruh alamat detail merespons HTTP 200 setelah koreksi Floral 02 dan Tema Aqiqah 3.
+- Pengujian simulasi pada lebar 320, 390, dan 1366 piksel meliputi kegagalan API, perubahan nama tema di sumber, filter, tab baru, pemilihan tema di formulir, harga, dan perpindahan ke foto studio. Produksi belum diverifikasi.
+
 ## Ukuran modal setelah `8ee3d62`
 
 - Chrome lokal pada lebar 320, 390, 768, 1024, dan 1440 piksel mempertahankan posisi dan ukuran dialog ketika berganti antara thumbnail, foto utuh, detail, dan Undangan Digital.

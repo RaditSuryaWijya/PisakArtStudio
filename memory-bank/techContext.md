@@ -7,6 +7,10 @@
 - [Situs produksi](https://pisak-art-studio.pisakart.workers.dev/) menggunakan Cloudflare Workers Static Assets. `wrangler.jsonc` menetapkan Worker `pisak-art-studio`, direktori aset `.`, dan halaman kesalahan `404.html`.
 - `.assetsignore` mengecualikan dokumentasi termasuk `memory-bank/` dari aset Worker. `_headers` mengatur cache dan header respons. `_redirects` memetakan tautan pendek WhatsApp, Maps, Instagram, dan YouTube.
 
+## Sumber katalog
+
+Browser meminta halaman katalog melalui `/wp-json/wp/v2/pages?slug=katalog&_fields=content` di domain penyedia. Situs bergantung pada izin CORS API dan struktur kartu `.tema-card`. Cadangan lokal hanya mencakup daftar dan alamat, sedangkan gambar dan detail memerlukan jaringan.
+
 ## Pemeriksaan lokal
 
 Jalankan dari akar repositori. Node.js 22 dan Python 3 tersedia saat penyusunan dokumen. Keduanya digunakan untuk pemeriksaan lokal.
@@ -15,6 +19,7 @@ Jalankan dari akar repositori. Node.js 22 dan Python 3 tersedia saat penyusunan 
 git status -sb
 node --check assets/js/app.js
 node --check assets/js/studio-data.js
+node --check assets/js/invitation-catalog.js
 python -m http.server 8000 --bind 127.0.0.1
 ```
 

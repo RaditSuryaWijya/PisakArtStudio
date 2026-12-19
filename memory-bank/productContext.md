@@ -16,5 +16,5 @@
 
 - Layanan tambahan mencakup cetak foto, sablon, merchandise, dan produksi video. Pastikan menu, FAQ, footer, dan metadata konsisten dengan cakupan ini.
 - **Undangan Digital** merupakan layanan mandiri dengan harga Rp130.000 per undangan untuk semua tema. Deskripsi membahas layanan secara umum. [Gambar contoh](https://kirimundangan.net/wp-content/uploads/2025/03/TEMA-ELEGAN-01-1.webp) disimpan lokal dan tidak menentukan pilihan tema pelanggan.
-- [Katalog tema](https://kirimundangan.net/katalog/) dapat dibuka di tab baru dari kartu, dialog, dan formulir. Jenis acara mengikuti kelompok tema. Layanan ini terpisah dari fasilitas undangan yang sudah termasuk dalam beberapa paket dokumentasi pernikahan.
+- Pengunjung dapat memfilter [katalog tema](https://kirimundangan.net/katalog/) di dalam modal. Memilih gambar membuka contoh di tab baru dan menandai tema tersebut untuk pemesanan. Layanan ini terpisah dari fasilitas undangan yang sudah termasuk dalam beberapa paket dokumentasi pernikahan.
 - Gunakan bahasa Indonesia dan istilah acara lokal yang konsisten. Saat mengubah alur, periksa menu seluler dan desktop, dialog karya, serta jalur kembali ke formulir.
